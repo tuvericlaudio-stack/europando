@@ -52,3 +52,76 @@
   .journal-intro { max-width: 520px; margin-inline: auto; text-align: center; }
   .journal-intro > p, .journal-intro > div { margin-inline: auto; }
 }
+
+/* Le guide come biglietti di viaggio: nessuna foto per ogni destinazione. */
+.journal-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 22px;
+}
+.journal-section-head h2 { font-size: clamp(2rem, 3.2vw, 2.9rem); }
+.journal-section-link { font-size: .9rem; font-weight: 700; color: #194d79; }
+.journal-section-link:hover { text-decoration: underline; }
+.journal-tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+}
+.journal-ticket {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #dcd0b9;
+  border-top: 3px solid #b98a46;
+  border-radius: 12px;
+  background: #fffefa;
+  box-shadow: 0 5px 16px #5638190b;
+  transition: box-shadow .2s, transform .2s;
+}
+.journal-ticket:hover { transform: translateY(-3px); box-shadow: 0 10px 24px #56381915; }
+.journal-ticket-body { flex: 1; padding: 24px 26px 26px; }
+.journal-ticket-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #7a5a27; font-size: .76rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; }
+.journal-ticket-pin { width: 14px; height: 14px; flex: none; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #f8d49b, #b27b29 70%); border: 1px solid #98671c; box-shadow: 2px 3px 4px #62492d35; }
+.journal-ticket h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin: 14px 0 12px; }
+.journal-ticket-body p { font-size: .95rem; line-height: 1.6; color: #52616a; }
+.journal-ticket-bottom {
+  position: relative; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px; padding: 17px 26px; border-top: 1px dashed #d2bf9e; background: #f9f4e9;
+  border-radius: 0 0 11px 11px;
+}
+.journal-ticket-bottom::before, .journal-ticket-bottom::after {
+  content: ""; position: absolute; width: 12px; height: 12px; background: #fbf9f4;
+  border: 1px solid #dcd0b9; border-radius: 50%; top: -6px;
+}
+.journal-ticket-bottom::before { left: -7px; border-left-color: transparent; transform: rotate(-45deg); }
+.journal-ticket-bottom::after { right: -7px; border-right-color: transparent; transform: rotate(-45deg); }
+.journal-ticket-details { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #52616a; font-size: .75rem; font-weight: 600; }
+.journal-ticket-details span:not(:first-child)::before { content: "·"; margin-right: 6px; color: #a77a34; }
+.journal-ticket-open { margin-left: auto; font-size: .85rem; font-weight: 800; color: #194d79; white-space: nowrap; }
+.journal-ticket-open span { margin-left: 6px; }
+.journal-stories { margin-top: clamp(42px, 6vw, 76px); }
+.journal-feature {
+  display: grid; overflow: hidden; min-height: 290px; color: #fffdf5; border-radius: 15px;
+  background: #173c60; box-shadow: 0 6px 18px #173c6012;
+}
+.journal-feature-image { width: 100%; height: 100%; min-height: 210px; max-height: 400px; object-fit: cover; }
+.journal-feature-content { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(24px, 4vw, 45px); }
+.journal-feature-meta { font-size: .75rem; color: #e8c68b; font-weight: 700; margin-bottom: 12px; }
+.journal-feature h3 { font: 700 clamp(1.8rem, 3vw, 2.75rem)/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+.journal-feature-excerpt { color: #e6eced; font-size: .95rem; line-height: 1.6; margin-top: 15px; }
+.journal-feature-link { font-size: .9rem; font-weight: 700; margin-top: 24px; color: #f2d29a; }
+.journal-feature:hover .journal-feature-link { text-decoration: underline; }
+@media (min-width: 768px) {
+  .journal-tickets--two { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
+  .journal-feature--image { grid-template-columns: 1.08fr 1fr; }
+  .journal-feature-image { max-height: none; }
+}
+@media (max-width: 480px) {
+  .journal-ticket-body { padding: 19px 20px 21px; }
+  .journal-ticket-bottom { padding-inline: 20px; }
+  .journal-feature-image { max-height: 245px; }
+}

@@ -567,3 +567,9 @@ sulle puntine. La ricerca e i link testuali alle guide e ai racconti sono gli
 strumenti di navigazione. Le guide e gli archivi adottano la stessa palette
 avorio, blu e ocra della home. I pulsanti Instagram e le fotografie interne
 alle guide restano invariati.
+
+La parte sottostante l'immagine è un archivio editoriale compatto: massimo tre
+guide in schede ispirate ai biglietti di viaggio, con durata e disponibilità del
+PDF quando presenti. Un solo racconto in evidenza usa la sua fotografia; gli
+altri sono collegamenti testuali. I collegamenti agli archivi completi restano
+visibili affinché la homepage non cresca indefinitamente con i contenuti.
