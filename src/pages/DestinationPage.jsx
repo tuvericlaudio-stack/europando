@@ -14,6 +14,10 @@ const Icon = ({ name, className = "h-5 w-5" }) => {
     strokeLinejoin: "round",
   };
 
+  if (name === "pdf") {
+    return <svg {...common}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M12 11v6m-3-3 3 3 3-3" /></svg>;
+  }
+
   if (name === "map") {
     return <svg {...common}><path d="m3 6 5-2 8 3 5-2v13l-5 2-8-3-5 2Z" /><path d="M8 4v13" /><path d="M16 7v13" /></svg>;
   }
@@ -180,10 +184,11 @@ export default function DestinationPage({ logoSrc, destination }) {
                   Costi utili
                 </p>
                 <p className="mt-2 text-sm leading-6 text-[#526276]">
-                  Trasporti e prezzi indicativi sono raccolti più sotto nella guida.
+                  {destination.guide ? "Costi del viaggio 2025, esclusi gli extra non quantificati." : "Trasporti e prezzi indicativi sono raccolti più sotto nella guida."}
                 </p>
               </div>
             )}
+            {destination.guide && <a href="#guida" className="mt-5 inline-flex w-full justify-center rounded-full bg-[#0b67d8] px-5 py-3 text-sm font-black text-white">Guida PDF gratuita ↓</a>}
           </aside>
         </section>
 
@@ -195,6 +200,7 @@ export default function DestinationPage({ logoSrc, destination }) {
             {hasPracticalInfo && <AnchorTab href="#muoversi" icon="bus" label="Come muoversi" />}
             {hasPracticalInfo && <AnchorTab href="#costi" icon="coins" label="Costi" />}
             {hasPracticalInfo && <AnchorTab href="#consigli" icon="tip" label="Consigli" />}
+            {destination.guide && <AnchorTab href="#guida" icon="pdf" label="Guida PDF" />}
           </div>
         </section>
 
@@ -249,9 +255,9 @@ export default function DestinationPage({ logoSrc, destination }) {
 
         <section className="grid gap-5 pt-7 lg:grid-cols-2">
           {allPlaces.length > 0 && (
-            <InfoCard id="cosa-vedere" icon="camera" title={`Cosa vedere a ${destination.name}`}>
+            <InfoCard id="cosa-vedere" icon="camera" title={destination.sightsTitle ?? `Cosa vedere a ${destination.name}`}>
               <div className="grid gap-2 sm:grid-cols-2">
-                {allPlaces.slice(0, 10).map((place) => (
+                {(destination.highlights ?? allPlaces.slice(0, 10)).map((place) => (
                   <div key={place} className="rounded-xl bg-[#f5f8fc] px-4 py-3 text-sm font-semibold text-[#314056]">
                     {place}
                   </div>
@@ -262,6 +268,13 @@ export default function DestinationPage({ logoSrc, destination }) {
 
           {hasFoodGuide && (
             <InfoCard id="mangiare" icon="food" title="Dove mangiare">
+              {destination.foodGuide.groups ? (
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {destination.foodGuide.groups.map((group) => (
+                    <div key={group.label}><p className="text-xs font-black uppercase tracking-[0.12em] text-[#0b67d8]">{group.label}</p><div className="mt-3"><BulletList items={group.items} /></div></div>
+                  ))}
+                </div>
+              ) : (
               <div className="grid gap-5 sm:grid-cols-3">
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.12em] text-[#0b67d8]">Colazione</p>
@@ -276,30 +289,31 @@ export default function DestinationPage({ logoSrc, destination }) {
                   <div className="mt-3"><BulletList items={destination.foodGuide.restaurants} /></div>
                 </div>
               </div>
+              )}
             </InfoCard>
           )}
 
           {hasPracticalInfo && (
             <InfoCard id="muoversi" icon="bus" title="Come muoversi">
               <BulletList items={destination.practicalInfo.gettingAround} />
-              <div className="mt-5 rounded-xl bg-[#f5f8fc] p-4">
+              {destination.practicalInfo.airportToCenter?.length > 0 && <div className="mt-5 rounded-xl bg-[#f5f8fc] p-4">
                 <p className="text-xs font-black uppercase tracking-[0.12em] text-[#0b67d8]">
                   Dall&apos;aeroporto
                 </p>
                 <div className="mt-3"><BulletList items={destination.practicalInfo.airportToCenter} /></div>
-              </div>
+              </div>}
             </InfoCard>
           )}
 
           {hasPracticalInfo && (
             <InfoCard id="consigli" icon="tip" title="Consigli pratici">
               <BulletList items={destination.practicalInfo.notes} />
-              <div className="mt-5">
+              {destination.practicalInfo.whenToGo?.length > 0 && <div className="mt-5">
                 <p className="text-xs font-black uppercase tracking-[0.12em] text-[#0b67d8]">
                   Quando andare
                 </p>
                 <div className="mt-3"><BulletList items={destination.practicalInfo.whenToGo} /></div>
-              </div>
+              </div>}
             </InfoCard>
           )}
         </section>
@@ -316,7 +330,7 @@ export default function DestinationPage({ logoSrc, destination }) {
                     Budget
                   </p>
                   <h2 className="text-2xl font-black tracking-[-0.03em] text-[#11244a]">
-                    Costi utili già verificati
+                    {destination.guide ? "Quanto abbiamo speso" : "Costi utili già verificati"}
                   </h2>
                 </div>
               </div>
@@ -326,7 +340,7 @@ export default function DestinationPage({ logoSrc, destination }) {
               </div>
 
               <p className="mt-5 rounded-xl bg-[#fff7e8] px-4 py-3 text-sm leading-6 text-[#725b29]">
-                Il totale reale del viaggio verrà aggiunto solo quando avremo tutte le spese effettivamente sostenute.
+                {destination.practicalInfo.budgetNote ?? "Il totale reale del viaggio verrà aggiunto solo quando avremo tutte le spese effettivamente sostenute."}
               </p>
             </div>
           </section>
@@ -366,14 +380,19 @@ export default function DestinationPage({ logoSrc, destination }) {
                       </div>
                     </div>
 
+                    {day.description && <p className="mt-5 text-sm leading-6 text-[#58667a]">{day.description}</p>}
                     <div className="mt-5 divide-y divide-[#e7edf4]">
                       {(day.places ?? []).map((place) => (
                         <div key={place} className="flex items-center gap-3 py-3.5">
                           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#eaf4ff] text-xs font-black text-[#0b67d8]">✓</span>
-                          <span className="font-semibold text-[#415066]">{place}</span>
+                          {day.placeLinks?.[place] ? <a href={day.placeLinks[place]} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#415066] underline decoration-[#adc9e8] underline-offset-2 hover:text-[#0b67d8]">{place}</a> : <span className="font-semibold text-[#415066]">{place}</span>}
                         </div>
                       ))}
                     </div>
+                    {(day.stay || day.food) && <div className="mt-5 space-y-3 rounded-xl bg-[#f5f8fc] p-4 text-sm leading-6 text-[#58667a]">
+                      {day.stay && <p><strong className="block text-[#11244a]">Dove dormire</strong>{day.stay}</p>}
+                      {day.food && <p><strong className="block text-[#11244a]">Dove mangiare</strong>{day.food}</p>}
+                    </div>}
                   </article>
                 );
               })}
@@ -400,6 +419,23 @@ export default function DestinationPage({ logoSrc, destination }) {
                   />
                 </figure>
               ))}
+            </div>
+          </section>
+        )}
+
+        {destination.guide && (
+          <section id="guida" className="scroll-mt-36 pt-12">
+            <div className="grid gap-5 rounded-[1.6rem] bg-[#0d2c59] p-7 text-white md:grid-cols-[1fr_auto] md:items-center md:p-9">
+              <div><p className="text-xs font-black uppercase tracking-[0.16em] text-[#a9d0ff]">Guida gratuita</p><h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">{destination.guide.title}</h2><p className="mt-4 leading-7 text-white/75">{destination.guide.pages} pagine. {destination.guide.description}</p></div>
+              <a href={destination.guide.path} download className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-black text-[#0d2c59]">Scarica la guida PDF ↓</a>
+            </div>
+          </section>
+        )}
+        {destination.consultation && (
+          <section className="pt-6">
+            <div className="grid gap-5 rounded-[1.5rem] border border-[#dce6f1] bg-white p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+              <div><h2 className="text-2xl font-black tracking-[-0.03em] text-[#11244a]">{destination.consultation.title}</h2><p className="mt-3 leading-7 text-[#58667a]">{destination.consultation.description}</p></div>
+              <a href={destination.consultation.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#0b67d8] px-6 py-3 text-sm font-black text-white">Richiedi una consulenza</a>
             </div>
           </section>
         )}

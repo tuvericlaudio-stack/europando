@@ -4,7 +4,9 @@ Documento di passaggio di consegne. Serve a chi riprende il lavoro senza aver
 seguito quello fatto finora: una nuova chat, un altro collaboratore, o me stesso
 tra qualche mese.
 
-Aggiornato al 5 ottobre 2026: nuova identità grafica uniforme, home con ricerca funzionante e pagina Bucarest ridisegnata.
+Aggiornato al 28 dicembre 2026: guida Irlanda 2025 e dismissione della redazione web.
+
+Aggiornamento precedente al 5 ottobre 2026: nuova identità grafica uniforme, home con ricerca funzionante e pagina Bucarest ridisegnata.
 
 In ottobre 2026 il sito è stato evoluto verso uno stile più editoriale e intuitivo: home con hero, ricerca sui contenuti pubblicati, sezioni per destinazioni e articoli, nuova pagina destinazione Bucarest e palette blu coerente su archivi, articoli, footer e 404. Le preview delle PR vengono pubblicate su GitHub Pages con `noindex,nofollow`, mentre la produzione resta sul VPS.
 
@@ -48,9 +50,10 @@ Sono pochi, ed è il dato che condiziona ogni ragionamento sulla monetizzazione:
 | --- | --- | --- |
 | Bucarest | guida destinazione | pubblicata, completa |
 | "Bucarest ci ha sorpresi" | racconto lungo, 4 giorni | pubblicato, riscritto il 31 luglio 2026 |
-| Oslo, Irlanda e altre 2 destinazioni | — | in bozza (`draft`), non visibili |
+| Irlanda | guida destinazione, 8 giorni | pubblicata |
+| Oslo e altre 2 destinazioni | — | in bozza (`draft`), non visibili |
 
-In totale: 2 pagine di contenuto reale pubblicate (più home, archivio articoli,
+In totale: 3 pagine di contenuto reale pubblicate (più home, archivio articoli,
 archivio destinazioni e 404).
 
 **Palma e Puglia sono state rimesse in `draft`** (29 luglio 2026): tre
@@ -286,38 +289,18 @@ I due metodi si escludono a vicenda.
 
 ---
 
-### Redazione web degli articoli
+### Guide e redazione (28 dicembre 2026)
 
-La redazione si apre da `https://europando.it/redazione/`. Le bozze e gli
-appunti risiedono nel browser. Per trasferire un articolo dall’editor locale
-(scheda di Siviglia inclusa), scaricare la copia di lavoro JSON e importarla
-dalla redazione del sito.
+La guida Irlanda 2025 è una destinazione pubblicata in `src/data/irlanda2025.js`,
+con otto giornate, foto originali, prezzi storici, PDF e consulenza Instagram.
+Il componente DestinationPage mantiene la grafica Bucarest e supporta campi
+opzionali per descrizioni, alloggi, pasti, link Maps, PDF e consulenza.
 
-**Anteprima sul sito** usa la stessa pagina React degli articoli pubblicati e
-gli stessi dati preparati per la pubblicazione. Le viste Computer e Telefono
-usano larghezze diverse della pagina. Testi e foto della bozza passano
-dall’editor al riquadro di anteprima nello stesso browser.
-
-Il collegamento usa un token GitHub a permessi granulari per il solo repository
-`europando`. Impostare `Contents` e `Pull requests` su lettura e scrittura e
-`Actions` su sola lettura. Il token rimane in memoria nella scheda e viene
-inviato soltanto all’API di GitHub. Le anteprime su altri domini offrono
-l’editor senza i comandi di pubblicazione.
-
-- **Invia al controllo** crea un commit con testo e foto destinati al pubblico
-  e apre una pull request sul repository pubblico. Gli appunti e le fonti
-  private non fanno parte del commit.
-- **Controlla lo stato** legge l’esito di `checks.yml` per la revisione inviata.
-- **Metti online** unisce quella revisione dopo i controlli. Il timer di deploy
-  esistente pubblica la build valida da `main`.
-- Dopo il merge, **Controlla lo stato** verifica che la pagina pubblica
-  contenga la revisione attesa e mostra il link.
-
-Gli articoli della redazione sono in `src/data/redazione/<slug>.json`, nel
-formato già gestito da `ArticlePage`. Titoli uguali possono usare indirizzi
-diversi. Una collisione di indirizzi ferma la build. Le foto pubblicate
-vengono salvate in `public/redazione-foto/`. Le immagini hanno un nome legato
-al contenuto per evitare che una sostituzione mostri una foto vecchia in cache.
+L'editor web /redazione/ e l'anteprima separata sono rimossi. Gli articoli
+eventualmente già pubblicati nel formato redazione JSON restano supportati;
+gli appunti locali del browser non vengono migrati o cancellati dal sito.
+La futura automazione da cartella dovrà generare bozze revisionabili, con
+approvazione e controlli tramite GitHub prima del deploy.
 
 ## 5. Dopo: analisi commerciale
 
