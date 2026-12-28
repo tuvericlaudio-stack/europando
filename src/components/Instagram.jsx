@@ -1,4 +1,5 @@
 import { siteConfig } from "../config/site";
+import BrandLogo from "./BrandLogo";
 
 export function InstagramLink({ children = "Seguici su Instagram", className = "" }) {
   return (
@@ -20,12 +21,15 @@ export function InstagramLink({ children = "Seguici su Instagram", className = "
 
 export function InstagramFollow() {
   return (
-    <section className="flex flex-col gap-5 rounded-[1.4rem] border border-[#dce6f1] bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-      <div>
-        <h2 className="text-xl font-black tracking-tight text-[#0d2c59]">Seguici nei nostri prossimi viaggi</h2>
-        <p className="mt-2 text-sm leading-6 text-[#58687a]">
-          Raccontiamo i nostri viaggi prima di tutto su Instagram. Su Europando.it ritrovi le guide complete. Ci trovi come {siteConfig.instagramHandle}.
-        </p>
+    <section className="flex flex-col gap-5 rounded-[1.4rem] border border-[#e6ded1] bg-[#fffefa] p-5 lg:flex-row lg:items-center lg:justify-between sm:p-7">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <BrandLogo variant="signature" alt="" lazy />
+        <div>
+          <h2 className="text-xl font-black tracking-tight text-[#0d2c59]">Seguici nei nostri prossimi viaggi</h2>
+          <p className="mt-2 text-sm leading-6 text-[#58687a]">
+            Raccontiamo i nostri viaggi prima di tutto su Instagram. Su Europando.it ritrovi le guide complete. Ci trovi come {siteConfig.instagramHandle}.
+          </p>
+        </div>
       </div>
       <InstagramLink className="shrink-0 bg-[#a82868] px-5 py-3 text-sm text-white transition hover:bg-[#852053] focus-visible:ring-[#a82868]" />
     </section>

@@ -1,8 +1,8 @@
 {
   "logo-europando.png": {
-    "src": "optimized/logo-europando.webp",
-    "width": 300,
-    "height": 200
+    "src": "optimized/logo-europando-large.webp",
+    "width": 600,
+    "height": 400
   },
   "hero-europando.png": {
     "src": "optimized/hero-europando.webp",

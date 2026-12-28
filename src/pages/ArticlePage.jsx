@@ -3,6 +3,7 @@ import { imageProps } from "../utils/images";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
+import BrandLogo from "../components/BrandLogo";
 import Footer from "../components/Footer";
 import { resolveAsset } from "../utils/assets";
 
@@ -555,9 +556,7 @@ function AuthorBox() {
   return (
     <section className="mt-20 border-y border-[#e6ded1] py-10">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#173c60] text-xl font-black text-white">
-          E
-        </div>
+        <BrandLogo variant="signature" alt="" lazy />
 
         <div>
           <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">

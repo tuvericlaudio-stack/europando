@@ -63,7 +63,7 @@ function InfoCard({ icon, title, children, id }) {
   return (
     <section
       id={id}
-      className="scroll-mt-36 rounded-[1.5rem] border border-[#e6ded1] bg-[#fffefa] p-5 shadow-[0_8px_28px_rgba(20,50,90,0.04)] md:p-6"
+      className="scroll-mt-[calc(var(--site-header-height)+4.5rem)] rounded-[1.5rem] border border-[#e6ded1] bg-[#fffefa] p-5 shadow-[0_8px_28px_rgba(20,50,90,0.04)] md:p-6"
     >
       <div className="flex items-center gap-3">
         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1e9d8] text-[#194d79]">
@@ -194,7 +194,7 @@ export default function DestinationPage({ logoSrc, destination }) {
           </aside>
         </section>
 
-        <section className="sticky top-[76px] z-40 -mx-1 mt-4 overflow-x-auto rounded-[1.15rem] border border-[#e6ded1] bg-[#fffefa]/96 p-1.5 shadow-[0_12px_30px_rgba(20,50,90,0.07)] backdrop-blur-xl md:top-[82px]">
+        <section className="sticky top-[var(--site-header-height)] z-40 -mx-1 mt-4 overflow-x-auto rounded-[1.15rem] border border-[#e6ded1] bg-[#fffefa]/96 p-1.5 shadow-[0_12px_30px_rgba(20,50,90,0.07)] backdrop-blur-xl">
           <div className="flex min-w-max items-center">
             {hasItinerary && <AnchorTab href="#itinerario" icon="map" label="Itinerario" />}
             {allPlaces.length > 0 && <AnchorTab href="#cosa-vedere" icon="camera" label="Cosa vedere" />}
@@ -207,7 +207,7 @@ export default function DestinationPage({ logoSrc, destination }) {
         </section>
 
         {hasItinerary && (
-          <section id="itinerario" className="scroll-mt-36 pt-10">
+          <section id="itinerario" className="scroll-mt-[calc(var(--site-header-height)+4.5rem)] pt-10">
             <div className="mb-6">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">
                 Itinerario
@@ -321,7 +321,7 @@ export default function DestinationPage({ logoSrc, destination }) {
         </section>
 
         {hasPracticalInfo && (
-          <section id="costi" className="scroll-mt-36 pt-8">
+          <section id="costi" className="scroll-mt-[calc(var(--site-header-height)+4.5rem)] pt-8">
             <div className="rounded-[1.5rem] border border-[#e6ded1] bg-[#fffefa] p-6 md:p-8">
               <div className="flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f1e9d8] text-[#194d79]">
@@ -366,7 +366,7 @@ export default function DestinationPage({ logoSrc, destination }) {
                   <article
                     key={`detail-${day.label}`}
                     id={`giorno-${index + 1}`}
-                    className="scroll-mt-36 rounded-[1.5rem] border border-[#e6ded1] bg-[#fffefa] p-6"
+                    className="scroll-mt-[calc(var(--site-header-height)+4.5rem)] rounded-[1.5rem] border border-[#e6ded1] bg-[#fffefa] p-6"
                   >
                     <div className="flex items-start gap-4">
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#194d79] text-sm font-black text-white">
@@ -403,7 +403,7 @@ export default function DestinationPage({ logoSrc, destination }) {
         )}
 
         {hasGallery && (
-          <section id="galleria" className="scroll-mt-36 pt-12">
+          <section id="galleria" className="scroll-mt-[calc(var(--site-header-height)+4.5rem)] pt-12">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">Fotografie</p>
             <h2 className="mt-2 text-3xl font-black tracking-[-0.04em] text-[#173c60] md:text-4xl">
               {destination.name} in immagini
@@ -426,7 +426,7 @@ export default function DestinationPage({ logoSrc, destination }) {
         )}
 
         {destination.guide && (
-          <section id="guida" className="scroll-mt-36 pt-12">
+          <section id="guida" className="scroll-mt-[calc(var(--site-header-height)+4.5rem)] pt-12">
             <div className="grid gap-5 rounded-[1.6rem] bg-[#173c60] p-7 text-white md:grid-cols-[1fr_auto] md:items-center md:p-9">
               <div><p className="text-xs font-black uppercase tracking-[0.16em] text-[#a9d0ff]">Guida gratuita</p><h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">{destination.guide.title}</h2><p className="mt-4 leading-7 text-white/75">{destination.guide.pages} pagine. {destination.guide.description}</p></div>
               <a href={destination.guide.path} download className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#fffefa] px-6 py-3 text-sm font-black text-[#173c60]">Scarica la guida PDF ↓</a>
