@@ -1,7 +1,9 @@
 import { CONTENT_STATUS } from "../utils/content";
 import { asset } from "../utils/assets";
+import { irlanda2025 } from "./irlanda2025";
 
 export const destinations = [
+  irlanda2025,
   {
     slug: "oslo",
     status: CONTENT_STATUS.DRAFT,
