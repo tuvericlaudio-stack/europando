@@ -1,3 +1,5 @@
+import { InstagramLink } from "./Instagram";
+import { siteConfig } from "../config/site";
 import { Link } from "react-router-dom";
 
 const NAVIGATION_ITEMS = [
@@ -62,14 +64,9 @@ export default function Footer() {
               </p>
 
               <div className="mt-5">
-                <a
-                  href="https://www.instagram.com/_europando_/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white/75 transition hover:border-white/40 hover:bg-white/10 hover:text-white"
-                >
-                  Instagram
-                </a>
+                <InstagramLink className="bg-white px-4 py-2.5 text-sm text-[#852053] transition hover:bg-[#fce7f3] focus-visible:ring-[#a82868]">
+                  {siteConfig.instagramHandle}
+                </InstagramLink>
               </div>
             </div>
           </div>

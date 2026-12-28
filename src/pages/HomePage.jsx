@@ -1,3 +1,4 @@
+import { InstagramFollow } from "../components/Instagram";
 import { imageProps } from "../utils/images";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -172,6 +173,10 @@ export default function HomePage({
             </div>
           </div>
         </section>
+
+        <div className="mx-auto max-w-7xl px-5 pt-6 md:px-8 md:pt-8">
+          <InstagramFollow />
+        </div>
 
         <section className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
           <div className="flex items-end justify-between gap-6">

@@ -540,3 +540,12 @@ La navigazione usa gli URL con slash finale; canonical, anteprime social,
 sitemap e URL dei dati strutturati condividono la stessa funzione centralizzata.
 Il redirect del dominio www sul VPS resta un intervento nginx separato
 documentato in `deploy/README.md`.
+
+## 12. Collegamento sito e Instagram
+
+Il sito resta il centro delle guide e il profilo Instagram il canale per
+continuare a seguire Europando. Il pulsante social è visibile nell'header
+anche su smartphone; un invito è presente in homepage e nelle guide, negli
+articoli è integrato nel box autore e nel footer compare il nome del profilo.
+I link aprono Instagram separatamente, senza embed, script o tracciamento
+aggiuntivo. URL e nome profilo dei componenti condivisi sono in `siteConfig`.

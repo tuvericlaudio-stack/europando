@@ -1,3 +1,4 @@
+import { InstagramLink } from "../components/Instagram";
 import { imageProps } from "../utils/images";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -568,6 +569,7 @@ function AuthorBox() {
             destinazioni che possono essere vissute senza programmi
             irrealizzabili o budget fuori portata.
           </p>
+          <InstagramLink className="mt-4 bg-[#a82868] px-5 py-3 text-sm text-white transition hover:bg-[#852053] focus-visible:ring-[#a82868]" />
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { InstagramFollow } from "../components/Instagram";
 import { imageProps } from "../utils/images";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
@@ -125,11 +126,11 @@ export default function DestinationPage({ logoSrc, destination }) {
         </nav>
 
         <section className="mt-4 overflow-hidden rounded-[1.45rem] border border-[#dbe6f1] bg-white">
-          <div className="relative aspect-[16/6] min-h-[220px] max-h-[390px] overflow-hidden">
+          <div className="relative w-full aspect-[16/6] min-h-[220px] max-h-[390px] overflow-hidden">
             <img
               {...imageProps(destination.image)}
               alt={`Veduta di ${destination.name}`}
-              className="h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
               fetchPriority="high"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071729]/18 to-transparent" />
@@ -436,7 +437,7 @@ export default function DestinationPage({ logoSrc, destination }) {
           <section className="pt-6">
             <div className="grid gap-5 rounded-[1.5rem] border border-[#dce6f1] bg-white p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
               <div><h2 className="text-2xl font-black tracking-[-0.03em] text-[#11244a]">{destination.consultation.title}</h2><p className="mt-3 leading-7 text-[#58667a]">{destination.consultation.description}</p></div>
-              <a href={destination.consultation.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#0b67d8] px-6 py-3 text-sm font-black text-white">Richiedi una consulenza</a>
+              <a href={destination.consultation.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#0b67d8] px-6 py-3 text-sm font-black text-white">Scrivici su Instagram</a>
             </div>
           </section>
         )}
@@ -467,6 +468,7 @@ export default function DestinationPage({ logoSrc, destination }) {
             </div>
           </section>
         )}
+        <div className="mt-12"><InstagramFollow /></div>
       </main>
 
       <Footer />

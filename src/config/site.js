@@ -18,6 +18,8 @@ const normalizeSiteUrl = (value = "") => {
 export const siteConfig = {
   name: "Europando",
   shortName: "Europando",
+  instagramUrl: "https://www.instagram.com/_europando_/",
+  instagramHandle: "@_europando_",
   defaultTitle: "Europando | Guide di viaggio in Europa",
   description:
     "Guide di viaggio in Europa scritte in modo semplice, con itinerari chiari, consigli pratici.",

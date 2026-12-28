@@ -1,3 +1,4 @@
+import { InstagramLink } from "./Instagram";
 import { imageProps } from "../utils/images";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -21,7 +22,7 @@ export default function Header({ logoSrc }) {
 
   return (
     <header className="sticky top-0 z-[100] border-b border-[#dbe5f0] bg-white/95 backdrop-blur-xl">
-      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-6 px-5 md:min-h-[82px] md:px-8">
+      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-5 md:gap-6 md:min-h-[82px] md:px-8">
         <Link
           to="/"
           onClick={closeMenu}
@@ -35,9 +36,9 @@ export default function Header({ logoSrc }) {
           />
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-5 md:flex lg:gap-8">
           <nav
-            className="flex items-center gap-8"
+            className="flex items-center gap-4 lg:gap-8"
             aria-label="Navigazione principale"
           >
             {NAVIGATION_ITEMS.map((item, index) => (
@@ -52,36 +53,33 @@ export default function Header({ logoSrc }) {
             ))}
           </nav>
 
-          <Link
-            to="/destinazioni/"
-            onClick={closeMenu}
-            className="inline-flex min-h-11 items-center rounded-full bg-[#0b67d8] px-5 py-3 text-xs font-black uppercase tracking-[0.1em] text-white transition hover:-translate-y-0.5 hover:bg-[#0857b7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b67d8] focus-visible:ring-offset-2"
-          >
-            Esplora
-          </Link>
+          <InstagramLink className="bg-[#a82868] px-4 py-2.5 text-sm text-white transition hover:bg-[#852053] focus-visible:ring-[#a82868]" />
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((current) => !current)}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#d8e2ed] bg-white text-[#11244a] transition hover:border-[#0b67d8] md:hidden"
-          aria-label={menuOpen ? "Chiudi il menu" : "Apri il menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-        >
-          {menuOpen ? (
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M6 6l12 12" />
-              <path d="M18 6L6 18" />
-            </svg>
-          ) : (
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M4 7h16" />
-              <path d="M4 12h16" />
-              <path d="M4 17h16" />
-            </svg>
-          )}
-        </button>
+        <div className="ml-auto flex items-center gap-2 md:hidden">
+          <InstagramLink className="bg-[#a82868] px-3 text-xs text-white hover:bg-[#852053] focus-visible:ring-[#a82868]">Instagram</InstagramLink>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((current) => !current)}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#d8e2ed] bg-white text-[#11244a] transition hover:border-[#0b67d8] md:hidden"
+            aria-label={menuOpen ? "Chiudi il menu" : "Apri il menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+          >
+            {menuOpen ? (
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M6 6l12 12" />
+                <path d="M18 6L6 18" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M4 7h16" />
+                <path d="M4 12h16" />
+                <path d="M4 17h16" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
