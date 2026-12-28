@@ -50,6 +50,7 @@ export const destinations = [
     slug: "bucarest",
     status: CONTENT_STATUS.PUBLISHED,
     name: "Bucarest",
+    mapLocation: { lat: 44.4268, lon: 26.1025 },
     country: "Romania",
     seoTitle: "Itinerario Bucarest: 3-4 giorni, cosa vedere e consigli pratici",
     seoDescription:

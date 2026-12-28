@@ -98,7 +98,7 @@ function ReadingProgress() {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-[3px] bg-transparent">
       <div
-        className="h-full bg-[#0b67d8] transition-[width] duration-150"
+        className="h-full bg-[#194d79] transition-[width] duration-150"
         style={{ width: `${progress}%` }}
       />
     </div>
@@ -221,13 +221,13 @@ function TripFacts({ facts }) {
 
   return (
     <section className="mx-auto mt-7 max-w-5xl px-5 md:px-8">
-      <div className="grid border-y border-[#dce6f1] sm:grid-cols-3">
+      <div className="grid border-y border-[#e6ded1] sm:grid-cols-3">
         {facts.map((fact, index) => (
           <div
             key={`${fact.label}-${index}`}
-            className="flex items-center gap-4 border-b border-[#dce6f1] px-2 py-5 last:border-b-0 sm:border-b-0 sm:border-r sm:px-6 sm:last:border-r-0"
+            className="flex items-center gap-4 border-b border-[#e6ded1] px-2 py-5 last:border-b-0 sm:border-b-0 sm:border-r sm:px-6 sm:last:border-r-0"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eaf3ff] text-[#0b67d8]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f2ead8] text-[#194d79]">
               <TripFactIcon type={fact.type} />
             </span>
 
@@ -236,7 +236,7 @@ function TripFacts({ facts }) {
                 {fact.label}
               </p>
 
-              <p className="mt-1 font-bold text-[#0d2c59]">
+              <p className="mt-1 font-bold text-[#173c60]">
                 {fact.value}
               </p>
             </div>
@@ -253,9 +253,9 @@ function RouteDivider() {
       className="my-14 flex items-center gap-4 md:my-20"
       aria-hidden="true"
     >
-      <span className="h-px flex-1 bg-[#dce6f1]" />
+      <span className="h-px flex-1 bg-[#e6ded1]" />
 
-      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#dce6f1] bg-[#f4f8fc] text-[#0b67d8]">
+      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6ded1] bg-[#fbf9f4] text-[#194d79]">
         <svg
           viewBox="0 0 24 24"
           className="h-4 w-4"
@@ -269,12 +269,12 @@ function RouteDivider() {
       </span>
 
       <span className="flex gap-2">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#0b67d8]/40" />
-        <span className="h-1.5 w-1.5 rounded-full bg-[#0b67d8]/70" />
-        <span className="h-1.5 w-1.5 rounded-full bg-[#0b67d8]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#194d79]/40" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#194d79]/70" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#194d79]" />
       </span>
 
-      <span className="h-px flex-1 bg-[#dce6f1]" />
+      <span className="h-px flex-1 bg-[#e6ded1]" />
     </div>
   );
 }
@@ -314,7 +314,7 @@ function PhotoGroup({ images }) {
         return (
           <figure
             key={`${image.src}-${index}`}
-            className={`overflow-hidden rounded-[1.2rem] bg-[#e7eef6] shadow-[0_10px_30px_rgba(39,54,71,0.08)] ${widthClass}`}
+            className={`overflow-hidden rounded-[1.2rem] bg-[#eee7da] shadow-[0_10px_30px_rgba(39,54,71,0.08)] ${widthClass}`}
           >
             <img
               {...imageProps(resolveAsset(image.src), "(max-width: 640px) 100vw, 620px")}
@@ -375,20 +375,20 @@ function PersonalNote({ children }) {
   }
 
   return (
-    <aside className="relative my-11 overflow-hidden border-l-4 border-[#0b67d8] bg-[#eef5fc] px-6 py-7 sm:px-8">
+    <aside className="relative my-11 overflow-hidden border-l-4 border-[#194d79] bg-[#f5efe3] px-6 py-7 sm:px-8">
       <span
         aria-hidden="true"
-        className="absolute -right-2 -top-8 text-[8rem] font-black leading-none text-[#0b67d8]/10"
+        className="absolute -right-2 -top-8 text-[8rem] font-black leading-none text-[#194d79]/10"
       >
         “
       </span>
 
       <div className="relative">
-        <p className="text-xs font-black uppercase tracking-[0.18em] text-[#0b67d8]">
+        <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">
           La nostra impressione
         </p>
 
-        <p className="mt-4 text-xl font-bold leading-8 text-[#0d2c59]">
+        <p className="mt-4 text-xl font-bold leading-8 text-[#173c60]">
           {children}
         </p>
       </div>
@@ -402,9 +402,9 @@ function TravelTip({ children }) {
   }
 
   return (
-    <aside className="my-11 rounded-[1.4rem] border border-[#d7e0e9] bg-white px-6 py-7 shadow-[0_14px_38px_rgba(39,54,71,0.06)] sm:px-8">
+    <aside className="my-11 rounded-[1.4rem] border border-[#ded5c5] bg-[#fffefa] px-6 py-7 shadow-[0_14px_38px_rgba(39,54,71,0.06)] sm:px-8">
       <div className="flex gap-4">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0d2c59] text-white">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#173c60] text-white">
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
@@ -419,7 +419,7 @@ function TravelTip({ children }) {
         </span>
 
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-[#0b67d8]">
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">
             Consiglio Europando
           </p>
 
@@ -438,7 +438,7 @@ function ArticleSection({ section }) {
   return (
     <section>
       {section.title && (
-        <h2 className="text-3xl font-black leading-tight tracking-[-0.035em] text-[#0d2c59] sm:text-4xl">
+        <h2 className="text-3xl font-black leading-tight tracking-[-0.035em] text-[#173c60] sm:text-4xl">
           {section.title}
         </h2>
       )}
@@ -474,24 +474,24 @@ function DayNavigation({ days }) {
       className="mx-auto mt-8 max-w-5xl px-5 md:px-8"
       aria-label="Navigazione tra i giorni del viaggio"
     >
-      <div className="rounded-[1.4rem] border border-[#dce6f1] bg-[#eef5fc] p-3 shadow-[0_12px_35px_rgba(39,54,71,0.05)]">
+      <div className="rounded-[1.4rem] border border-[#e6ded1] bg-[#f5efe3] p-3 shadow-[0_12px_35px_rgba(39,54,71,0.05)]">
         <div className="grid gap-2 sm:grid-cols-3">
           {days.map((day) => (
             <a
               key={day.number}
               href={`#giorno-${day.number}`}
-              className="group flex items-center gap-4 rounded-[1rem] px-4 py-4 text-left transition hover:bg-white"
+              className="group flex items-center gap-4 rounded-[1rem] px-4 py-4 text-left transition hover:bg-[#fffefa]"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0d2c59] text-sm font-black text-white transition group-hover:bg-[#0b67d8]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#173c60] text-sm font-black text-white transition group-hover:bg-[#194d79]">
                 {String(day.number).padStart(2, "0")}
               </span>
 
               <span>
-                <span className="block text-[0.65rem] font-black uppercase tracking-[0.17em] text-[#0b67d8]">
+                <span className="block text-[0.65rem] font-black uppercase tracking-[0.17em] text-[#194d79]">
                   Giorno {day.number}
                 </span>
 
-                <span className="mt-1 block text-sm font-bold leading-5 text-[#0d2c59]">
+                <span className="mt-1 block text-sm font-bold leading-5 text-[#173c60]">
                   {day.navigationTitle || day.title}
                 </span>
               </span>
@@ -509,7 +509,7 @@ function DayBlock({ day }) {
       id={`giorno-${day.number}`}
       className="scroll-mt-28"
     >
-      <header className="relative mb-12 overflow-hidden rounded-[1.6rem] bg-[#0d2c59] px-6 py-9 text-white sm:px-9 sm:py-11">
+      <header className="relative mb-12 overflow-hidden rounded-[1.6rem] bg-[#173c60] px-6 py-9 text-white sm:px-9 sm:py-11">
         <span
           aria-hidden="true"
           className="absolute -right-2 -top-12 text-[10rem] font-black leading-none text-white/[0.06]"
@@ -553,14 +553,14 @@ function DayBlock({ day }) {
 
 function AuthorBox() {
   return (
-    <section className="mt-20 border-y border-[#dce6f1] py-10">
+    <section className="mt-20 border-y border-[#e6ded1] py-10">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#0d2c59] text-xl font-black text-white">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#173c60] text-xl font-black text-white">
           E
         </div>
 
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-[#0b67d8]">
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">
             Scritto da Europando
           </p>
 
@@ -603,7 +603,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#f4f8fc]">
+    <div className="min-h-screen bg-[#fbf9f4]">
       <ReadingProgress />
 
       <Header logoSrc={logoSrc} />
@@ -613,12 +613,12 @@ export default function ArticlePage({ article, post, logoSrc }) {
           <header className="mx-auto max-w-5xl px-5 pb-10 pt-12 text-center md:px-8 md:pb-14 md:pt-20">
             <Link
               to="/articoli/"
-              className="text-xs font-black uppercase tracking-[0.2em] text-[#0b67d8] transition hover:text-[#0d2c59]"
+              className="text-xs font-black uppercase tracking-[0.2em] text-[#194d79] transition hover:text-[#173c60]"
             >
               Racconti di viaggio
             </Link>
 
-            <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-black leading-[1.02] tracking-[-0.05em] text-[#0d2c59] sm:text-5xl md:text-7xl">
+            <h1 className="journal-title mx-auto mt-6 max-w-4xl text-4xl font-black leading-[1.02] tracking-[-0.05em] text-[#173c60] sm:text-5xl md:text-7xl">
               {content.title}
             </h1>
 
@@ -638,7 +638,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
           {content.heroImage && (
             <figure className="mx-auto max-w-7xl px-5 md:px-8">
               <div
-                className={`overflow-hidden rounded-[1.8rem] bg-[#e7eef6] shadow-[0_24px_70px_rgba(37,55,74,0.12)] ${
+                className={`overflow-hidden rounded-[1.8rem] bg-[#eee7da] shadow-[0_24px_70px_rgba(37,55,74,0.12)] ${
                   content.heroAspect ? "mx-auto w-full sm:max-w-[560px]" : ""
                 }`}
               >
@@ -690,11 +690,11 @@ export default function ArticlePage({ article, post, logoSrc }) {
 
             {additionalGallery.length > 0 && (
               <section className="mt-20">
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-[#0b67d8]">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">
                   Altri momenti del viaggio
                 </p>
 
-                <h2 className="mt-4 text-3xl font-black tracking-[-0.035em] text-[#0d2c59]">
+                <h2 className="mt-4 text-3xl font-black tracking-[-0.035em] text-[#173c60]">
                   {content.galleryTitle ?? "Le nostre fotografie del viaggio"}
                 </h2>
 
@@ -702,7 +702,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
                   {additionalGallery.map((image, index) => (
                     <figure
                       key={`${image.src}-${index}`}
-                      className="overflow-hidden rounded-[1.4rem] bg-[#e7eef6]"
+                      className="overflow-hidden rounded-[1.4rem] bg-[#eee7da]"
                     >
                       <img
                         {...imageProps(resolveAsset(image.src), "(max-width: 640px) 100vw, 620px")}
@@ -720,12 +720,12 @@ export default function ArticlePage({ article, post, logoSrc }) {
             )}
 
             {relatedDestination && (
-              <section className="mt-20 border-y border-[#dce6f1] py-12">
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-[#0b67d8]">
+              <section className="mt-20 border-y border-[#e6ded1] py-12">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">
                   Organizza il viaggio
                 </p>
 
-                <h2 className="mt-4 text-3xl font-black leading-tight tracking-[-0.035em] text-[#0d2c59] sm:text-4xl">
+                <h2 className="mt-4 text-3xl font-black leading-tight tracking-[-0.035em] text-[#173c60] sm:text-4xl">
                   Stai pensando di visitare {relatedDestination.name}?
                 </h2>
 
@@ -736,7 +736,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
 
                 <Link
                   to={relatedDestinationPath}
-                  className="mt-7 inline-flex items-center gap-2 border-b-2 border-[#0b67d8] pb-2 text-sm font-black uppercase tracking-[0.14em] text-[#0d2c59] transition hover:text-[#0b67d8]"
+                  className="mt-7 inline-flex items-center gap-2 border-b-2 border-[#194d79] pb-2 text-sm font-black uppercase tracking-[0.14em] text-[#173c60] transition hover:text-[#194d79]"
                 >
                   Leggi la guida di {relatedDestination.name}
                   <span aria-hidden="true">→</span>

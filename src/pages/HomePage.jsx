@@ -1,8 +1,7 @@
-import { asset } from "../utils/assets";
-import { imageProps } from "../utils/images";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
+import TravelMap from "../components/TravelMap";
 import "./home-journal.css";
 
 export default function HomePage({
@@ -57,9 +56,9 @@ export default function HomePage({
     <>
       <main className="bg-[#fbf9f4] text-[#173c60]">
         <section className="journal-hero">
-          <div className="journal-layout mx-auto max-w-7xl px-6 py-10 sm:px-10 md:py-14 lg:py-[76px]">
+          <div className="journal-layout mx-auto max-w-7xl px-5 py-9 sm:px-8 md:py-12">
             <div className="journal-intro">
-              <h1 className="journal-title text-[2.5rem] sm:text-5xl lg:text-[3.55rem] xl:text-[4rem]">
+              <h1 className="journal-title text-[2.5rem] sm:text-5xl lg:text-[3.1rem] xl:text-[3.6rem]">
                 L’Europa,<br />un viaggio alla volta.
               </h1>
               <p className="mx-auto mt-4 max-w-md text-base leading-7 text-[#52616a] md:text-lg">
@@ -121,66 +120,25 @@ export default function HomePage({
                 )}
               </div>
             </div>
-            <figure className="journal-postcard journal-postcard--left">
-              <img {...imageProps(asset("irlanda-2025/giorno-6.png"))}
-                alt="Costa del Kerry, Irlanda" fetchPriority="high" />
-              <figcaption>Irlanda</figcaption>
-            </figure>
-            <figure className="journal-postcard journal-postcard--right">
-              <img {...imageProps(asset("bucarest-article-ateneul.jpg"), "(max-width: 640px) 40vw, 280px")}
-                alt="Ateneo Romeno, Bucarest" decoding="async" />
-              <figcaption>Bucarest</figcaption>
-            </figure>
+            <TravelMap destinations={destinations} />
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-9 md:px-8 md:py-12">
+        <section className="mx-auto max-w-7xl px-5 py-8 md:px-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="journal-title text-[1.85rem] md:text-[2.2rem]">
-              Guide di viaggio
-            </h2>
-            <Link
-              to="/destinazioni/"
-              className="shrink-0 text-sm font-bold text-[#194d79] hover:underline"
-            >
-              Tutte le guide →
-            </Link>
+            <h2 className="journal-title text-[1.85rem] md:text-[2.2rem]">Guide di viaggio</h2>
+            <Link to="/destinazioni/" className="text-sm font-bold text-[#194d79] hover:underline">Tutte le guide →</Link>
           </div>
-
-          {destinations.length > 0 ? (
-            <div className={`mt-5 grid gap-4 sm:grid-cols-2 ${destinations.length > 2 ? "lg:grid-cols-3" : ""}`}>
-              {destinations.slice(0, 6).map((destination) => {
-                const duration = destination.stats?.find(({ label }) => label === "Durata" || label === "Giorni ideali");
-                return (
-                  <Link key={destination.slug} to={`/destinazioni/${destination.slug}/`}
-                    className="journal-guide group overflow-hidden rounded-xl transition">
-                    <div className="relative h-[185px] overflow-hidden bg-[#e7e0d6] md:h-[230px]">
-                      <img
-                        {...imageProps(destination.image, destinations.length > 2 ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" : "(max-width: 640px) 100vw, 50vw")}
-                        alt={`Veduta di ${destination.name}`}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]"
-                      />
-                    </div>
-                    <div className="flex items-center justify-between gap-3 p-4 md:p-5">
-                      <div>
-                        <h3 className="text-xl font-bold tracking-tight text-[#173c60] md:text-2xl">{destination.name}</h3>
-                        {duration && <p className="mt-1 text-sm text-[#52616a]">
-                          {duration.value}{duration.label === "Giorni ideali" ? " giorni" : ""}
-                          {destination.guide && " · Guida PDF gratuita"}
-                        </p>}
-                      </div>
-                      <span className="shrink-0 rounded-full border border-[#d7c8ac] px-3 py-1.5 text-lg text-[#194d79]" aria-hidden="true">→</span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="mt-7 rounded-2xl border border-[#dce6f1] bg-white p-8 text-center">
-              <p className="font-bold text-[#607086]">Nuove destinazioni in preparazione.</p>
-            </div>
-          )}
+          <div className="journal-list mt-4">
+            {destinations.slice(0, 6).map((destination) => (
+              <Link key={destination.slug} to={`/destinazioni/${destination.slug}/`} className="journal-list-row">
+                <span className="journal-list-dot" aria-hidden="true" />
+                <span className="min-w-0 flex-1"><strong>{destination.name}</strong>{destination.country && destination.country !== destination.name && <span className="ml-2 text-sm text-[#52616a]">{destination.country}</span>}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+            {!destinations.length && <p className="py-4 text-sm">Nuove destinazioni in preparazione.</p>}
+          </div>
         </section>
 
         <section className="mx-auto max-w-7xl px-5 pb-12 md:px-8 md:pb-16">
@@ -196,38 +154,14 @@ export default function HomePage({
             </Link>
           </div>
 
-          {posts.length > 0 ? (
-            <div className={`mt-5 grid gap-4 ${posts.length > 1 ? "md:grid-cols-2 xl:grid-cols-3" : ""}`}>
-              {posts.slice(0, 3).map((post) => (
-                <Link
-                  key={post.slug}
-                  to={`/articoli/${post.slug}/`}
-                  className={`group overflow-hidden journal-guide rounded-xl transition ${posts.length === 1 ? "sm:grid sm:grid-cols-[240px_1fr] sm:items-center" : ""}`}
-                >
-                  <div className="aspect-[16/9] overflow-hidden bg-[#dce6f1]">
-                    <img
-                      {...imageProps(post.image, "(max-width: 768px) 100vw, 50vw")}
-                      alt={post.imageAlt ?? post.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-xl font-black leading-tight tracking-[-0.025em] text-[#13233f]">
-                      {post.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#6b7889]">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <div className="mt-7 rounded-2xl border border-[#dce6f1] bg-white p-8 text-center">
-              <p className="font-bold text-[#607086]">I prossimi articoli sono in preparazione.</p>
-            </div>
-          )}
+          <div className="journal-list mt-4">
+            {posts.slice(0, 3).map((post) => (
+              <Link key={post.slug} to={`/articoli/${post.slug}/`} className="journal-list-row">
+                <span className="min-w-0 flex-1 font-semibold">{post.title}</span><span aria-hidden="true">→</span>
+              </Link>
+            ))}
+            {!posts.length && <p className="py-4 text-sm">I prossimi articoli sono in preparazione.</p>}
+          </div>
         </section>
 
       </main>
