@@ -14,7 +14,6 @@ import { destinations } from "./data/destinations";
 import { asset } from "./utils/assets";
 import {
   findPublishedBySlug,
-  getFeaturedDestination,
   getPublishedArticleCards,
   getPublishedDestinations,
 } from "./utils/content";
@@ -52,7 +51,6 @@ function ScrollManager() {
 function HomeRoute({
   heroSrc,
   logoSrc,
-  featuredDestination,
   publishedDestinations,
   publishedPosts,
 }) {
@@ -63,9 +61,7 @@ function HomeRoute({
       <Seo {...seo} />
       <Header logoSrc={logoSrc} />
       <HomePage
-        heroSrc={heroSrc}
         destinations={publishedDestinations}
-        featuredDestination={featuredDestination}
         posts={publishedPosts}
       />
     </>
@@ -190,10 +186,6 @@ export default function App() {
     () => getPublishedDestinations(destinations),
     []
   );
-  const featuredDestination = useMemo(
-    () => getFeaturedDestination(destinations),
-    []
-  );
 
   return (
     <>
@@ -205,7 +197,6 @@ export default function App() {
             <HomeRoute
               heroSrc={heroSrc}
               logoSrc={logoSrc}
-              featuredDestination={featuredDestination}
               publishedDestinations={publishedDestinations}
               publishedPosts={publishedPosts}
             />

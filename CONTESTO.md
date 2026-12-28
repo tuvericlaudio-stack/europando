@@ -545,8 +545,11 @@ documentato in `deploy/README.md`.
 
 Instagram è il canale principale di Europando; il sito raccoglie le guide
 complete e approfondisce i viaggi raccontati sul profilo. Il pulsante social
-è visibile nell'header anche su smartphone e direttamente nell'hero della
-homepage; un invito è presente nelle guide, negli
+è visibile nell'header anche su smartphone; un invito è presente nelle guide, negli
 articoli è integrato nel box autore e nel footer compare il nome del profilo.
 I link aprono Instagram separatamente, senza embed, script o tracciamento
 aggiuntivo. URL e nome profilo dei componenti condivisi sono in `siteConfig`.
+
+La homepage è organizzata in una breve introduzione con ricerca, guide e
+racconti, senza riquadri promozionali ripetuti. Il menu presenta i due archivi
+e un solo pulsante Instagram sempre visibile.

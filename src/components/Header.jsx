@@ -10,9 +10,8 @@ const MOBILE_LINK_CLASS =
   "flex min-h-14 items-center justify-between border-b border-[#dce6f2] py-4 text-left text-sm font-black text-[#11244a]";
 
 const NAVIGATION_ITEMS = [
-  { to: "/destinazioni/", label: "Destinazioni" },
-  { to: "/articoli/", label: "Itinerari" },
-  { to: "/articoli/", label: "Esperienze" },
+  { to: "/destinazioni/", label: "Guide" },
+  { to: "/articoli/", label: "Racconti" },
 ];
 
 export default function Header({ logoSrc }) {
