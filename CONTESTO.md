@@ -526,3 +526,50 @@ Sedici pull request, tutte unite.
 
 Prima di questi interventi il sito aveva un articolo completo irraggiungibile e
 due guide che mostravano solo il titolo.
+
+## 11. Ottimizzazione immagini e SEO tecnico
+
+Le foto originali restano in `public/` per mantenere i link esistenti,
+la qualità originale e la compatibilità delle anteprime social. Il helper
+`src/utils/images.js` usa il manifest `src/data/optimizedImages.json` per
+servire versioni WebP più leggere e, dove opportuno, varianti da 640 pixel.
+Per immagini senza manifest si usa ancora il percorso originale.
+Le nuove foto possono quindi essere aggiunte senza modificare il renderer;
+se si aggiorna una foto già ottimizzata occorre aggiornare anche le varianti.
+La navigazione usa gli URL con slash finale; canonical, anteprime social,
+sitemap e URL dei dati strutturati condividono la stessa funzione centralizzata.
+Il redirect del dominio www sul VPS resta un intervento nginx separato
+documentato in `deploy/README.md`.
+
+## 12. Collegamento sito e Instagram
+
+Instagram è il canale principale di Europando; il sito raccoglie le guide
+complete e approfondisce i viaggi raccontati sul profilo. Il pulsante social
+è visibile nell'header anche su smartphone; un invito è presente nelle guide, negli
+articoli è integrato nel box autore e nel footer compare il nome del profilo.
+I link aprono Instagram separatamente, senza embed, script o tracciamento
+aggiuntivo. URL e nome profilo dei componenti condivisi sono in `siteConfig`.
+
+La homepage è organizzata in una breve introduzione con ricerca, guide e
+racconti, senza riquadri promozionali ripetuti. Il menu presenta i due archivi
+e un solo pulsante Instagram sempre visibile.
+
+La nuova proposta visuale della home usa un impianto a cartoline di viaggio,
+carta avorio e blu/ocra ripresi dal logo; mantiene ricerca, archivio automatico
+delle guide, racconti e pulsanti Instagram esistenti.
+
+## 13. Atlante delle destinazioni e identità coerente
+
+La homepage presenta una sola immagine editoriale di una cartina europea
+appesa al muro con puntine, a tutta larghezza e altezza della prima schermata.
+È un'immagine illustrativa, non un navigatore: non richiede zoom né collegamenti
+sulle puntine. La ricerca e i link testuali alle guide e ai racconti sono gli
+strumenti di navigazione. Le guide e gli archivi adottano la stessa palette
+avorio, blu e ocra della home. I pulsanti Instagram e le fotografie interne
+alle guide restano invariati.
+
+La parte sottostante l'immagine è un archivio editoriale compatto: massimo tre
+guide in schede ispirate ai biglietti di viaggio, con durata e disponibilità del
+PDF quando presenti. Un solo racconto in evidenza usa la sua fotografia; gli
+altri sono collegamenti testuali. I collegamenti agli archivi completi restano
+visibili affinché la homepage non cresca indefinitamente con i contenuti.

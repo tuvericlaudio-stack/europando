@@ -1,5 +1,6 @@
 import { siteConfig } from "../config/site";
 import { resolveAsset } from "./assets";
+import { canonicalUrl, absoluteImageUrl } from "./seoUrls";
 import {
   getPublishedArticleCards,
   getPublishedDestinations,
@@ -17,7 +18,7 @@ const buildWebSiteStructuredData = () => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: siteConfig.name,
-  url: siteConfig.defaultSiteUrl,
+  url: canonicalUrl(),
   description: siteConfig.description,
 });
 
@@ -25,7 +26,7 @@ const buildArticlesCollectionStructuredData = () => ({
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "Articoli di viaggio in Europa",
-  url: `${siteConfig.defaultSiteUrl}articoli`,
+  url: canonicalUrl("/articoli"),
   description:
     "Guide di viaggio, itinerari e articoli pubblicati su Europando per organizzare meglio city break e viaggi più lunghi.",
 });
@@ -34,7 +35,7 @@ const buildDestinationsCollectionStructuredData = () => ({
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "Destinazioni e guide città",
-  url: `${siteConfig.defaultSiteUrl}destinazioni`,
+  url: canonicalUrl("/destinazioni"),
   description:
     "Destinazioni pubblicate, guide città e consigli pratici per organizzare itinerari leggibili e facili da consultare.",
 });
@@ -44,8 +45,8 @@ const buildArticleStructuredData = (post) => ({
   "@type": "Article",
   headline: post.title,
   description: getArticleDescription(post),
-  image: getArticleImage(post),
-  mainEntityOfPage: `${siteConfig.defaultSiteUrl}articoli/${post.slug}`,
+  image: absoluteImageUrl(getArticleImage(post)),
+  mainEntityOfPage: canonicalUrl(`/articoli/${post.slug}`),
   author: {
     "@type": "Organization",
     name: siteConfig.name,
@@ -61,8 +62,8 @@ const buildDestinationStructuredData = (destination) => ({
   "@type": "TouristDestination",
   name: destination.name,
   description: destination.intro ?? destination.text,
-  image: destination.image,
-  url: `${siteConfig.defaultSiteUrl}destinazioni/${destination.slug}`,
+  image: absoluteImageUrl(destination.image),
+  url: canonicalUrl(`/destinazioni/${destination.slug}`),
 });
 
 export const getArticleDescription = (post) =>

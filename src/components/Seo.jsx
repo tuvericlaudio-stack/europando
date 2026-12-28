@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { siteConfig } from "../config/site";
-import { getBasePath } from "../utils/router";
+import { canonicalUrl, absoluteImageUrl } from "../utils/seoUrls";
 
 const ensureMeta = (selector, attributes) => {
   let element = document.head.querySelector(selector);
@@ -53,39 +53,6 @@ const ensureStructuredData = (data) => {
   element.textContent = JSON.stringify(data);
 };
 
-const getBaseUrl = () => {
-  if (typeof window === "undefined") {
-    return siteConfig.defaultSiteUrl;
-  }
-
-  return `${window.location.origin}${getBasePath() === "/" ? "" : getBasePath()}`;
-};
-
-// Il path va reso relativo al base path del sito: con lo slash iniziale
-// `new URL` lo risolverebbe sulla radice del dominio, perdendo `/europando/`.
-const buildAbsoluteUrl = (path = "/") => {
-  const baseUrl = getBaseUrl();
-  const cleanPath = path === "/" ? "" : path.replace(/^\/+/, "");
-  return new URL(
-    cleanPath,
-    `${baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`}`
-  ).toString();
-};
-
-// Le pagine statiche generate in build sono cartelle con index.html, quindi
-// l'indirizzo definitivo ha lo slash finale: la canonical scritta durante la
-// navigazione deve dire la stessa cosa di quella nell'HTML iniziale.
-const buildCanonicalUrl = (path = "/") => {
-  const url = buildAbsoluteUrl(path);
-  return url.endsWith("/") ? url : `${url}/`;
-};
-
-const buildImageUrl = (image) => {
-  if (!image) return siteConfig.defaultSocialImage;
-  if (image.startsWith("http://") || image.startsWith("https://")) return image;
-  return buildAbsoluteUrl(image.startsWith("/") ? image.slice(1) : image);
-};
-
 export default function Seo({
   title,
   description,
@@ -98,8 +65,8 @@ export default function Seo({
   useEffect(() => {
     document.title = title;
 
-    const canonicalUrl = buildCanonicalUrl(path);
-    const imageUrl = buildImageUrl(image);
+    const pageUrl = canonicalUrl(path);
+    const imageUrl = absoluteImageUrl(image);
 
     ensureMeta('meta[name="description"]', {
       name: "description",
@@ -110,6 +77,14 @@ export default function Seo({
       name: "robots",
       content: robots,
     });
+
+    if (robots.includes("noindex")) {
+      document.head.querySelectorAll(
+        'meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"]'
+      ).forEach((element) => element.remove());
+      ensureStructuredData(null);
+      return;
+    }
 
     ensureMeta('meta[property="og:title"]', {
       property: "og:title",
@@ -128,7 +103,7 @@ export default function Seo({
 
     ensureMeta('meta[property="og:url"]', {
       property: "og:url",
-      content: canonicalUrl,
+      content: pageUrl,
     });
 
     ensureMeta('meta[property="og:site_name"]', {
@@ -163,7 +138,7 @@ export default function Seo({
 
     ensureLink('link[rel="canonical"]', {
       rel: "canonical",
-      href: canonicalUrl,
+      href: pageUrl,
     });
 
     ensureStructuredData(structuredData);
