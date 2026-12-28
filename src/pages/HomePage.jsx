@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
-import TravelMap from "../components/TravelMap";
+import { asset } from "../utils/assets";
 import "./home-journal.css";
 
 export default function HomePage({
@@ -56,12 +56,18 @@ export default function HomePage({
     <>
       <main className="bg-[#fbf9f4] text-[#173c60]">
         <section className="journal-hero">
-          <div className="journal-layout mx-auto max-w-7xl px-5 py-9 sm:px-8 md:py-12">
+          <img
+            className="journal-hero-image"
+            src={asset("europa-cartina-hero.webp")}
+            alt="Cartina dell’Europa su carta con puntine da viaggio, evocazione di un atlante da parete"
+            fetchPriority="high"
+          />
+          <div className="journal-layout mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-16">
             <div className="journal-intro">
-              <h1 className="journal-title text-[2.5rem] sm:text-5xl lg:text-[3.1rem] xl:text-[3.6rem]">
+              <h1 className="journal-title text-[2.65rem] sm:text-6xl lg:text-[4.25rem] xl:text-[4.8rem]">
                 L’Europa,<br />un viaggio alla volta.
               </h1>
-              <p className="mx-auto mt-4 max-w-md text-base leading-7 text-[#52616a] md:text-lg">
+              <p className="mx-auto mt-4 max-w-md text-base leading-7 text-[#344b5c] md:text-lg">
                 Itinerari, costi reali e consigli dai nostri viaggi.
               </p>
 
@@ -120,7 +126,6 @@ export default function HomePage({
                 )}
               </div>
             </div>
-            <TravelMap destinations={destinations} />
           </div>
         </section>
 

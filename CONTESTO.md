@@ -560,13 +560,10 @@ delle guide, racconti e pulsanti Instagram esistenti.
 
 ## 13. Atlante delle destinazioni e identità coerente
 
-La homepage mostra una cartina geografica dell’Europa in stile carta da parete,
-senza fotografie delle guide. Le puntine aprono le guide pubblicate e usano
-`mapLocation: { lat, lon }` nei dati di ciascuna destinazione; una guida senza
-coordinate resta accessibile dalla ricerca e dall’archivio. Per Irlanda il
-riferimento è Dublino, punto di partenza dell’itinerario. Cartografia Natural
-Earth (public domain, Admin 0 Countries 1:50m), proiettata con estensione
--25…45° E, 33…72° N; file locale `public/europa-cartina.webp`. Zoom fino a 3× e
-scorrimento; l’elenco testuale permette di raggiungere anche le mete vicine.
-Le guide e gli archivi adottano la stessa palette avorio, blu e ocra della home.
-I pulsanti Instagram e le fotografie interne alle guide restano invariati.
+La homepage presenta una sola immagine editoriale di una cartina europea
+appesa al muro con puntine, a tutta larghezza e altezza della prima schermata.
+È un'immagine illustrativa, non un navigatore: non richiede zoom né collegamenti
+sulle puntine. La ricerca e i link testuali alle guide e ai racconti sono gli
+strumenti di navigazione. Le guide e gli archivi adottano la stessa palette
+avorio, blu e ocra della home. I pulsanti Instagram e le fotografie interne
+alle guide restano invariati.

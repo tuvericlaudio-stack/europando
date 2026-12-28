@@ -4,7 +4,6 @@ const guide = {
   "slug": "irlanda",
   "status": "published",
   "name": "Irlanda",
-  "mapLocation": { "lat": 53.3498, "lon": -6.2603 },
   "country": "Irlanda",
   "tag": "On the road",
   "seoTitle": "Irlanda in 8 giorni: itinerario on the road e guida PDF | Europando",
