@@ -31,7 +31,7 @@ export default function Header({ logoSrc }) {
           <img
             {...imageProps(logoSrc)}
             alt="Europando"
-            className="h-11 w-auto object-contain md:h-12"
+            className="h-14 w-auto object-contain md:h-[68px]"
           />
         </Link>
 

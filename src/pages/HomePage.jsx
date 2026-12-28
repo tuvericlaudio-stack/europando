@@ -3,6 +3,7 @@ import { imageProps } from "../utils/images";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
+import "./home-journal.css";
 
 export default function HomePage({
   destinations,
@@ -54,21 +55,21 @@ export default function HomePage({
 
   return (
     <>
-      <main className="bg-[#f4f8fc] text-[#13233f]">
-        <section className="bg-white">
-          <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 md:grid-cols-[1.05fr_1fr] md:gap-10 md:px-8 md:py-12">
-            <div className="min-w-0">
-              <h1 className="max-w-xl text-4xl font-black leading-[1.05] tracking-[-0.045em] text-[#0d1f45] sm:text-5xl lg:text-6xl">
-                Viaggi veri in Europa
+      <main className="bg-[#fbf9f4] text-[#173c60]">
+        <section className="journal-hero">
+          <div className="journal-layout mx-auto max-w-7xl px-6 py-10 sm:px-10 md:py-14 lg:py-[76px]">
+            <div className="journal-intro">
+              <h1 className="journal-title text-[2.5rem] sm:text-5xl lg:text-[3.55rem] xl:text-[4rem]">
+                L’Europa,<br />un viaggio alla volta.
               </h1>
-              <p className="mt-4 max-w-md text-base leading-7 text-[#58687a] md:text-lg">
-                I viaggi che raccontiamo su Instagram, con itinerari e costi reali.
+              <p className="mx-auto mt-4 max-w-md text-base leading-7 text-[#52616a] md:text-lg">
+                Itinerari, costi reali e consigli dai nostri viaggi.
               </p>
 
-              <div className="relative mt-6 w-full max-w-xl text-left">
+              <div className="relative mx-auto mt-6 w-full max-w-[500px] text-left">
                 <form
                   onSubmit={handleSearch}
-                  className="flex items-center overflow-hidden rounded-full border border-[#dce6f1] bg-[#f7faff] shadow-sm"
+                  className="flex items-center overflow-hidden rounded-full border border-[#d9cdb9] bg-[#fffefa] shadow-sm"
                 >
                   <label htmlFor="travel-search" className="sr-only">
                     Cerca una destinazione o un itinerario
@@ -84,7 +85,7 @@ export default function HomePage({
                   />
                   <button
                     type="submit"
-                    className="m-1.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0b67d8] text-white transition hover:bg-[#0857b7]"
+                    className="m-1.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#194d79] text-white transition hover:bg-[#123653]"
                     aria-label="Cerca"
                   >
                     <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -120,25 +121,27 @@ export default function HomePage({
                 )}
               </div>
             </div>
-            <figure className="relative h-52 overflow-hidden rounded-[1.45rem] bg-[#dce6f1] sm:h-64 md:h-[340px]">
-              <img
-                {...imageProps(asset("irlanda-2025/giorno-6.png"))}
-                alt="La costa del Kerry, Irlanda"
-                fetchPriority="high"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
+            <figure className="journal-postcard journal-postcard--left">
+              <img {...imageProps(asset("irlanda-2025/giorno-6.png"))}
+                alt="Costa del Kerry, Irlanda" fetchPriority="high" />
+              <figcaption>Irlanda</figcaption>
+            </figure>
+            <figure className="journal-postcard journal-postcard--right">
+              <img {...imageProps(asset("bucarest-article-ateneul.jpg"), "(max-width: 640px) 40vw, 280px")}
+                alt="Ateneo Romeno, Bucarest" decoding="async" />
+              <figcaption>Bucarest</figcaption>
             </figure>
           </div>
         </section>
 
         <section className="mx-auto max-w-7xl px-5 py-9 md:px-8 md:py-12">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-2xl font-black tracking-[-0.035em] text-[#0d1f45] md:text-3xl">
+            <h2 className="journal-title text-[1.85rem] md:text-[2.2rem]">
               Guide di viaggio
             </h2>
             <Link
               to="/destinazioni/"
-              className="shrink-0 text-sm font-bold text-[#0b67d8] hover:text-[#0857b7]"
+              className="shrink-0 text-sm font-bold text-[#194d79] hover:underline"
             >
               Tutte le guide →
             </Link>
@@ -146,31 +149,32 @@ export default function HomePage({
 
           {destinations.length > 0 ? (
             <div className={`mt-5 grid gap-4 sm:grid-cols-2 ${destinations.length > 2 ? "lg:grid-cols-3" : ""}`}>
-              {destinations.slice(0, 6).map((destination) => (
-                <Link
-                  key={destination.slug}
-                  to={`/destinazioni/${destination.slug}/`}
-                  className="group relative min-h-[220px] md:min-h-[260px] overflow-hidden rounded-[1.35rem] bg-[#dce6f1]"
-                >
-                  <img
-                    {...imageProps(destination.image, destinations.length > 2 ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" : "(max-width: 640px) 100vw, 50vw")}
-                    alt={`Veduta di ${destination.name}`}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06162a]/90 via-[#06162a]/15 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5">
-                    <h3 className="text-2xl font-black tracking-[-0.03em] text-white">
-                      {destination.name}
-                    </h3>
-                    {(destination.country ?? destination.tag) !== destination.name && (
-                      <p className="mt-1 text-sm font-medium text-white/85">
-                        {destination.country ?? destination.tag}
-                      </p>
-                    )}
-                  </div>
-                </Link>
-              ))}
+              {destinations.slice(0, 6).map((destination) => {
+                const duration = destination.stats?.find(({ label }) => label === "Durata" || label === "Giorni ideali");
+                return (
+                  <Link key={destination.slug} to={`/destinazioni/${destination.slug}/`}
+                    className="journal-guide group overflow-hidden rounded-xl transition">
+                    <div className="relative h-[185px] overflow-hidden bg-[#e7e0d6] md:h-[230px]">
+                      <img
+                        {...imageProps(destination.image, destinations.length > 2 ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" : "(max-width: 640px) 100vw, 50vw")}
+                        alt={`Veduta di ${destination.name}`}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-3 p-4 md:p-5">
+                      <div>
+                        <h3 className="text-xl font-bold tracking-tight text-[#173c60] md:text-2xl">{destination.name}</h3>
+                        {duration && <p className="mt-1 text-sm text-[#52616a]">
+                          {duration.value}{duration.label === "Giorni ideali" ? " giorni" : ""}
+                          {destination.guide && " · Guida PDF gratuita"}
+                        </p>}
+                      </div>
+                      <span className="shrink-0 rounded-full border border-[#d7c8ac] px-3 py-1.5 text-lg text-[#194d79]" aria-hidden="true">→</span>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           ) : (
             <div className="mt-7 rounded-2xl border border-[#dce6f1] bg-white p-8 text-center">
@@ -181,12 +185,12 @@ export default function HomePage({
 
         <section className="mx-auto max-w-7xl px-5 pb-12 md:px-8 md:pb-16">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-2xl font-black tracking-[-0.035em] text-[#0d1f45] md:text-3xl">
+            <h2 className="journal-title text-[1.85rem] md:text-[2.2rem]">
               Racconti di viaggio
             </h2>
             <Link
               to="/articoli/"
-              className="shrink-0 text-sm font-bold text-[#0b67d8] hover:text-[#0857b7]"
+              className="shrink-0 text-sm font-bold text-[#194d79] hover:underline"
             >
               Tutti i racconti →
             </Link>
@@ -198,7 +202,7 @@ export default function HomePage({
                 <Link
                   key={post.slug}
                   to={`/articoli/${post.slug}/`}
-                  className={`group overflow-hidden rounded-[1.35rem] border border-[#dce6f1] bg-white transition hover:-translate-y-0.5 ${posts.length === 1 ? "sm:grid sm:grid-cols-[240px_1fr] sm:items-center" : ""}`}
+                  className={`group overflow-hidden journal-guide rounded-xl transition ${posts.length === 1 ? "sm:grid sm:grid-cols-[240px_1fr] sm:items-center" : ""}`}
                 >
                   <div className="aspect-[16/9] overflow-hidden bg-[#dce6f1]">
                     <img

@@ -553,3 +553,7 @@ aggiuntivo. URL e nome profilo dei componenti condivisi sono in `siteConfig`.
 La homepage è organizzata in una breve introduzione con ricerca, guide e
 racconti, senza riquadri promozionali ripetuti. Il menu presenta i due archivi
 e un solo pulsante Instagram sempre visibile.
+
+La nuova proposta visuale della home usa un impianto a cartoline di viaggio,
+carta avorio e blu/ocra ripresi dal logo; mantiene ricerca, archivio automatico
+delle guide, racconti e pulsanti Instagram esistenti.

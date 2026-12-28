@@ -1,0 +1,72 @@
+/* Identità della homepage: carta, cartoline e colori ripresi dal logo. */
+.journal-hero {
+  background: radial-gradient(ellipse at 50% 35%, #fffdf7 0%, #f6f0e2 76%);
+  border-bottom: 1px solid #e8decb;
+}
+.journal-layout {
+  display: grid;
+  grid-template-areas: "intro intro" "left right";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 22px;
+  row-gap: 26px;
+}
+.journal-intro { grid-area: intro; min-width: 0; text-align: center; }
+.journal-title {
+  color: #173c60;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.07;
+}
+.journal-postcard {
+  width: 100%;
+  max-width: 284px;
+  min-width: 0;
+  position: relative;
+  padding: 8px 8px 15px;
+  background: #fffefa;
+  border: 1px solid #e3d6c3;
+  box-shadow: 0 9px 23px #62492d22;
+  border-radius: 3px;
+  justify-self: center;
+}
+.journal-postcard::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  left: 50%;
+  width: 48px;
+  height: 19px;
+  transform: translateX(-50%) rotate(-5deg);
+  background: #cfac674f;
+  border: 1px solid #b58b3b22;
+}
+.journal-postcard--left { grid-area: left; transform: rotate(-4deg); }
+.journal-postcard--right { grid-area: right; transform: rotate(4deg); }
+.journal-postcard img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+.journal-postcard figcaption {
+  font: italic 14px/1.3 Georgia, "Times New Roman", serif;
+  color: #4b5a61;
+  margin-top: 8px;
+  text-align: center;
+}
+.journal-guide { border: 1px solid #e6ded1; background: #fffefa; }
+.journal-guide:hover { border-color: #b9a480; }
+@media (min-width: 900px) {
+  .journal-layout {
+    grid-template-areas: "left intro right";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr) minmax(0, 1fr);
+    gap: clamp(18px, 3vw, 46px);
+  }
+  .journal-postcard--left { align-self: center; margin-top: 30px; }
+  .journal-postcard--right { align-self: center; margin-bottom: 26px; }
+  .journal-postcard img { aspect-ratio: 4 / 4; }
+  .journal-postcard { padding: 10px 10px 19px; }
+}
+@media (max-width: 639px) {
+  .journal-postcard { padding: 5px 5px 8px; }
+  .journal-postcard figcaption { font-size: 12px; margin-top: 5px; }
+  .journal-postcard::before { width: 36px; height: 13px; top: -6px; }
+}
