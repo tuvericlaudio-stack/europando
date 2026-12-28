@@ -79,7 +79,7 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
-/* Marchio riutilizzato nell'intestazione, nel footer e nelle firme editoriali. */
+/* Marchio riutilizzato solo nell'intestazione e nel footer. */
 .brand-logo {
   display: block;
   position: relative;
@@ -98,21 +98,19 @@ svg {
   top: -8.235%;
   mix-blend-mode: multiply;
 }
-.brand-logo--signature { width: 116px; }
-.brand-logo--footer { width: 138px; }
+.brand-logo--footer { width: 88px; }
 .brand-footer-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
   border: 1px solid #d6ba89;
-  border-radius: 12px;
-  padding: 6px 12px;
+  border-radius: 7px;
+  padding: 3px 7px;
   background: #fffefa;
 }
 @media (min-width: 768px) {
   :root { --site-header-height: 108px; }
   .brand-logo--header { width: 124px; }
-  .brand-logo--signature { width: 140px; }
-  .brand-logo--footer { width: 158px; }
+  .brand-logo--footer { width: 104px; }
 }

@@ -3,7 +3,6 @@ import { imageProps } from "../utils/images";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
-import BrandLogo from "../components/BrandLogo";
 import Footer from "../components/Footer";
 import { resolveAsset } from "../utils/assets";
 
@@ -555,22 +554,15 @@ function DayBlock({ day }) {
 function AuthorBox() {
   return (
     <section className="mt-20 border-y border-[#e6ded1] py-10">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-        <BrandLogo variant="signature" alt="" lazy />
-
-        <div>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">
-            Scritto da Europando
-          </p>
-
-          <p className="mt-3 max-w-2xl leading-7 text-[#566678]">
-            Raccontiamo viaggi europei accessibili, esperienze reali e
-            destinazioni che possono essere vissute senza programmi
-            irrealizzabili o budget fuori portata.
-          </p>
-          <InstagramLink className="mt-4 bg-[#a82868] px-5 py-3 text-sm text-white transition hover:bg-[#852053] focus-visible:ring-[#a82868]" />
-        </div>
-      </div>
+      <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">
+        Scritto da Europando
+      </p>
+      <p className="mt-3 max-w-2xl leading-7 text-[#566678]">
+        Raccontiamo viaggi europei accessibili, esperienze reali e
+        destinazioni che possono essere vissute senza programmi
+        irrealizzabili o budget fuori portata.
+      </p>
+      <InstagramLink className="mt-4 bg-[#a82868] px-5 py-3 text-sm text-white transition hover:bg-[#852053] focus-visible:ring-[#a82868]" />
     </section>
   );
 }

@@ -578,9 +578,10 @@ visibili affinché la homepage non cresca indefinitamente con i contenuti.
 
 Il marchio illustrato originale è riutilizzato da un componente unico:
 nell'intestazione è più grande e il contenitore esclude solo il fondo vuoto
-attorno al disegno. Compare inoltre come firma editoriale nei richiami
-Instagram delle guide, nel box autore degli articoli e nel footer. Il logo
-resta un collegamento alla home nell'intestazione e nel footer. Non viene
+attorno al disegno. Compare una seconda volta, in dimensioni più sobrie,
+nel footer. Non è replicato nei richiami Instagram delle guide né nel box
+autore degli articoli. Il logo resta un collegamento alla home in entrambe
+le posizioni. Non viene
 sovrapposto di nuovo alla cartina: resta il protagonista visuale della home.
 L'altezza dell'intestazione è condivisa con la navigazione fissa delle guide
 e con l'immagine a tutto schermo.
