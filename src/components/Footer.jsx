@@ -30,8 +30,8 @@ export default function Footer() {
             </Link>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-white/65 md:text-lg md:leading-8">
-              Guide di viaggio in Europa con itinerari chiari, informazioni
-              pratiche e consigli facili da consultare anche durante il viaggio.
+              Raccontiamo i nostri viaggi su Instagram. Qui raccogliamo le guide complete,
+              gli itinerari e i consigli pratici da consultare prima e durante il viaggio.
             </p>
           </div>
 

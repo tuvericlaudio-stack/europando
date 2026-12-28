@@ -1,4 +1,4 @@
-import { InstagramFollow } from "../components/Instagram";
+import { InstagramLink } from "../components/Instagram";
 import { imageProps } from "../utils/images";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -102,10 +102,14 @@ export default function HomePage({
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg font-medium leading-8 text-white/90 md:text-xl">
-              Itinerari reali, costi trasparenti e consigli pratici per organizzare i tuoi prossimi viaggi.
+              Segui i nostri viaggi su Instagram. Qui trovi gli itinerari completi, i costi reali e i consigli per organizzare il tuo prossimo viaggio.
             </p>
 
-            <div className="relative mt-8 w-full max-w-2xl text-left">
+            <InstagramLink className="mt-5 bg-[#a82868] px-6 py-3 text-white shadow-lg transition hover:bg-[#852053] focus-visible:ring-[#a82868]">
+              Segui i nostri viaggi su Instagram
+            </InstagramLink>
+
+            <div className="relative mt-6 w-full max-w-2xl text-left">
               <form
                 onSubmit={handleSearch}
                 className="flex items-center overflow-hidden rounded-full bg-white shadow-[0_18px_45px_rgba(0,0,0,0.22)]"
@@ -174,10 +178,6 @@ export default function HomePage({
           </div>
         </section>
 
-        <div className="mx-auto max-w-7xl px-5 pt-6 md:px-8 md:pt-8">
-          <InstagramFollow />
-        </div>
-
         <section className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
           <div className="flex items-end justify-between gap-6">
             <div>
@@ -185,7 +185,7 @@ export default function HomePage({
                 Esplora
               </p>
               <h2 className="mt-2 text-3xl font-black tracking-[-0.04em] text-[#0d1f45] md:text-4xl">
-                Destinazioni in evidenza
+                Le guide dei nostri viaggi
               </h2>
             </div>
             <Link

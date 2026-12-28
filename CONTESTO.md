@@ -543,9 +543,10 @@ documentato in `deploy/README.md`.
 
 ## 12. Collegamento sito e Instagram
 
-Il sito resta il centro delle guide e il profilo Instagram il canale per
-continuare a seguire Europando. Il pulsante social è visibile nell'header
-anche su smartphone; un invito è presente in homepage e nelle guide, negli
+Instagram è il canale principale di Europando; il sito raccoglie le guide
+complete e approfondisce i viaggi raccontati sul profilo. Il pulsante social
+è visibile nell'header anche su smartphone e direttamente nell'hero della
+homepage; un invito è presente nelle guide, negli
 articoli è integrato nel box autore e nel footer compare il nome del profilo.
 I link aprono Instagram separatamente, senza embed, script o tracciamento
 aggiuntivo. URL e nome profilo dei componenti condivisi sono in `siteConfig`.

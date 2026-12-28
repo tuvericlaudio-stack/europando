@@ -22,9 +22,9 @@ export function InstagramFollow() {
   return (
     <section className="flex flex-col gap-5 rounded-[1.4rem] border border-[#dce6f1] bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
       <div>
-        <h2 className="text-xl font-black tracking-tight text-[#0d2c59]">Il viaggio continua su Instagram</h2>
+        <h2 className="text-xl font-black tracking-tight text-[#0d2c59]">Seguici nei nostri prossimi viaggi</h2>
         <p className="mt-2 text-sm leading-6 text-[#58687a]">
-          Foto, racconti di viaggio e nuove idee per esplorare l’Europa. Ci trovi come {siteConfig.instagramHandle}.
+          Raccontiamo i nostri viaggi prima di tutto su Instagram. Su Europando.it ritrovi le guide complete. Ci trovi come {siteConfig.instagramHandle}.
         </p>
       </div>
       <InstagramLink className="shrink-0 bg-[#a82868] px-5 py-3 text-sm text-white transition hover:bg-[#852053] focus-visible:ring-[#a82868]" />
