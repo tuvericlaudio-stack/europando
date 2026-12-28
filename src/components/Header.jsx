@@ -1,5 +1,5 @@
 import { InstagramLink } from "./Instagram";
-import { imageProps } from "../utils/images";
+import BrandLogo from "./BrandLogo";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -21,18 +21,14 @@ export default function Header({ logoSrc }) {
 
   return (
     <header className="sticky top-0 z-[100] border-b border-[#dbe5f0] bg-white/95 backdrop-blur-xl">
-      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-5 md:gap-6 md:min-h-[82px] md:px-8">
+      <div className="mx-auto flex min-h-[var(--site-header-height)] max-w-7xl items-center justify-between gap-2 px-4 sm:px-5 md:gap-6 md:px-8">
         <Link
           to="/"
           onClick={closeMenu}
-          className="flex min-h-11 items-center rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b67d8] focus-visible:ring-offset-2"
+          className="flex min-h-11 shrink-0 items-center rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b67d8] focus-visible:ring-offset-2"
           aria-label="Vai alla homepage di Europando"
         >
-          <img
-            {...imageProps(logoSrc)}
-            alt="Europando"
-            className="h-14 w-auto object-contain md:h-[68px]"
-          />
+          <BrandLogo logoSrc={logoSrc} />
         </Link>
 
         <div className="hidden items-center gap-5 md:flex lg:gap-8">

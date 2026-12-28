@@ -554,24 +554,15 @@ function DayBlock({ day }) {
 function AuthorBox() {
   return (
     <section className="mt-20 border-y border-[#e6ded1] py-10">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#173c60] text-xl font-black text-white">
-          E
-        </div>
-
-        <div>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">
-            Scritto da Europando
-          </p>
-
-          <p className="mt-3 max-w-2xl leading-7 text-[#566678]">
-            Raccontiamo viaggi europei accessibili, esperienze reali e
-            destinazioni che possono essere vissute senza programmi
-            irrealizzabili o budget fuori portata.
-          </p>
-          <InstagramLink className="mt-4 bg-[#a82868] px-5 py-3 text-sm text-white transition hover:bg-[#852053] focus-visible:ring-[#a82868]" />
-        </div>
-      </div>
+      <p className="text-xs font-black uppercase tracking-[0.18em] text-[#194d79]">
+        Scritto da Europando
+      </p>
+      <p className="mt-3 max-w-2xl leading-7 text-[#566678]">
+        Raccontiamo viaggi europei accessibili, esperienze reali e
+        destinazioni che possono essere vissute senza programmi
+        irrealizzabili o budget fuori portata.
+      </p>
+      <InstagramLink className="mt-4 bg-[#a82868] px-5 py-3 text-sm text-white transition hover:bg-[#852053] focus-visible:ring-[#a82868]" />
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { InstagramLink } from "./Instagram";
+import BrandLogo from "./BrandLogo";
 import { siteConfig } from "../config/site";
 import { Link } from "react-router-dom";
 
@@ -15,8 +16,8 @@ export default function Footer() {
     <footer className="bg-[#071729] text-white">
       <div className="mx-auto max-w-7xl px-5 py-7 md:px-8">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-          <Link to="/" className="text-2xl font-black tracking-[-0.045em] hover:text-[#9cc8ff]" aria-label="Vai alla homepage di Europando">
-            Europando
+          <Link to="/" className="brand-footer-link" aria-label="Vai alla homepage di Europando">
+            <BrandLogo variant="footer" lazy />
           </Link>
           <nav className="flex flex-wrap items-center gap-x-5 gap-y-1" aria-label="Navigazione nel footer">
             {NAVIGATION_ITEMS.map((item) => (

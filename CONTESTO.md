@@ -573,3 +573,15 @@ guide in schede ispirate ai biglietti di viaggio, con durata e disponibilità de
 PDF quando presenti. Un solo racconto in evidenza usa la sua fotografia; gli
 altri sono collegamenti testuali. I collegamenti agli archivi completi restano
 visibili affinché la homepage non cresca indefinitamente con i contenuti.
+
+## 14. Presenza del marchio
+
+Il marchio illustrato originale è riutilizzato da un componente unico:
+nell'intestazione è più grande e il contenitore esclude solo il fondo vuoto
+attorno al disegno. Compare una seconda volta, in dimensioni più sobrie,
+nel footer. Non è replicato nei richiami Instagram delle guide né nel box
+autore degli articoli. Il logo resta un collegamento alla home in entrambe
+le posizioni. Non viene
+sovrapposto di nuovo alla cartina: resta il protagonista visuale della home.
+L'altezza dell'intestazione è condivisa con la navigazione fissa delle guide
+e con l'immagine a tutto schermo.
