@@ -6,11 +6,12 @@ import "./index.css";
 import { getBasePath } from "./utils/router";
 
 const basePath = getBasePath();
+const routerBase = basePath === "/" ? "/" : `${basePath}/`;
 const container = document.getElementById("root");
 
 const app = (
   <StrictMode>
-    <BrowserRouter basename={basePath}>
+    <BrowserRouter basename={routerBase}>
       <App />
     </BrowserRouter>
   </StrictMode>

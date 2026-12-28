@@ -1,3 +1,4 @@
+import { imageProps } from "../utils/images";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
@@ -42,14 +43,14 @@ export default function HomePage({
       type: "Destinazione",
       label: destination.name,
       text: destination.intro ?? destination.text,
-      to: `/destinazioni/${destination.slug}`,
+      to: `/destinazioni/${destination.slug}/`,
     }));
 
     const articleItems = posts.map((post) => ({
       type: "Articolo",
       label: post.title,
       text: post.excerpt,
-      to: `/articoli/${post.slug}`,
+      to: `/articoli/${post.slug}/`,
     }));
 
     return [...destinationItems, ...articleItems];
@@ -76,7 +77,7 @@ export default function HomePage({
     }
 
     if (normalizedQuery) {
-      navigate("/destinazioni");
+      navigate("/destinazioni/");
     }
   };
 
@@ -85,7 +86,7 @@ export default function HomePage({
       <main className="bg-[#f4f8fc] text-[#13233f]">
         <section className="relative min-h-[610px] overflow-hidden md:min-h-[650px]">
           <img
-            src={heroSrc}
+            {...imageProps(heroSrc)}
             alt="Viaggi in Europa con Europando"
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover"
@@ -183,7 +184,7 @@ export default function HomePage({
               </h2>
             </div>
             <Link
-              to="/destinazioni"
+              to="/destinazioni/"
               className="hidden text-sm font-black text-[#0b67d8] hover:text-[#0857b7] sm:inline"
             >
               Vedi tutte le destinazioni →
@@ -195,11 +196,11 @@ export default function HomePage({
               {destinations.slice(0, 6).map((destination) => (
                 <Link
                   key={destination.slug}
-                  to={`/destinazioni/${destination.slug}`}
+                  to={`/destinazioni/${destination.slug}/`}
                   className="group relative min-h-[280px] overflow-hidden rounded-[1.35rem] bg-[#dce6f1]"
                 >
                   <img
-                    src={destination.image}
+                    {...imageProps(destination.image, "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw")}
                     alt={`Veduta di ${destination.name}`}
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]"
@@ -257,7 +258,7 @@ export default function HomePage({
               </h2>
             </div>
             <Link
-              to="/articoli"
+              to="/articoli/"
               className="hidden text-sm font-black text-[#0b67d8] hover:text-[#0857b7] sm:inline"
             >
               Vedi tutti gli articoli →
@@ -269,12 +270,12 @@ export default function HomePage({
               {posts.slice(0, 3).map((post) => (
                 <Link
                   key={post.slug}
-                  to={`/articoli/${post.slug}`}
+                  to={`/articoli/${post.slug}/`}
                   className="group overflow-hidden rounded-[1.35rem] border border-[#dce6f1] bg-white shadow-[0_8px_24px_rgba(20,50,90,0.04)] transition hover:-translate-y-0.5"
                 >
                   <div className="aspect-[16/9] overflow-hidden bg-[#dce6f1]">
                     <img
-                      src={post.image}
+                      {...imageProps(post.image, "(max-width: 768px) 100vw, 50vw")}
                       alt={post.imageAlt ?? post.title}
                       loading="lazy"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.035]"
@@ -318,7 +319,7 @@ export default function HomePage({
 
               <div className="p-7 pt-0 md:p-10 md:pt-0 lg:pt-10 lg:pl-0">
                 <Link
-                  to={`/destinazioni/${primaryDestination.slug}`}
+                  to={`/destinazioni/${primaryDestination.slug}/`}
                   className="inline-flex min-h-12 items-center rounded-full bg-white px-6 py-3 text-sm font-black text-[#0d2c59] transition hover:-translate-y-0.5"
                 >
                   Apri la guida →

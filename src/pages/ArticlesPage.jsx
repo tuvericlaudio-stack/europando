@@ -1,3 +1,4 @@
+import { imageProps } from "../utils/images";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -29,7 +30,7 @@ export default function ArticlesPage({ logoSrc, posts }) {
             >
               <div className="relative h-64 overflow-hidden">
                 <img
-                  src={post.image}
+                  {...imageProps(post.image, "(max-width: 768px) 100vw, 50vw")}
                   alt={post.imageAlt ?? post.title}
                   loading={index === 0 ? "eager" : "lazy"}
                   decoding="async"
@@ -47,7 +48,7 @@ export default function ArticlesPage({ logoSrc, posts }) {
                 </div>
 
                 <h2 className="mt-3 text-2xl font-black tracking-[-0.02em] leading-tight transition group-hover:text-[#0b67d8]">
-                  <Link to={`/articoli/${post.slug}`}>{post.title}</Link>
+                  <Link to={`/articoli/${post.slug}/`}>{post.title}</Link>
                 </h2>
 
                 <p className="mt-4 text-[#5f6875] leading-8">
@@ -55,7 +56,7 @@ export default function ArticlesPage({ logoSrc, posts }) {
                 </p>
 
                 <Link
-                  to={`/articoli/${post.slug}`}
+                  to={`/articoli/${post.slug}/`}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-black text-[#0b67d8]"
                 >
                   Apri articolo <span aria-hidden="true">→</span>

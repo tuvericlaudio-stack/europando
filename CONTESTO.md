@@ -526,3 +526,17 @@ Sedici pull request, tutte unite.
 
 Prima di questi interventi il sito aveva un articolo completo irraggiungibile e
 due guide che mostravano solo il titolo.
+
+## 11. Ottimizzazione immagini e SEO tecnico
+
+Le foto originali restano in `public/` per mantenere i link esistenti,
+la qualità originale e la compatibilità delle anteprime social. Il helper
+`src/utils/images.js` usa il manifest `src/data/optimizedImages.json` per
+servire versioni WebP più leggere e, dove opportuno, varianti da 640 pixel.
+Per immagini senza manifest si usa ancora il percorso originale.
+Le nuove foto possono quindi essere aggiunte senza modificare il renderer;
+se si aggiorna una foto già ottimizzata occorre aggiornare anche le varianti.
+La navigazione usa gli URL con slash finale; canonical, anteprime social,
+sitemap e URL dei dati strutturati condividono la stessa funzione centralizzata.
+Il redirect del dominio www sul VPS resta un intervento nginx separato
+documentato in `deploy/README.md`.

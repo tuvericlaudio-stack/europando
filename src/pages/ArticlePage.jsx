@@ -1,3 +1,4 @@
+import { imageProps } from "../utils/images";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
@@ -315,7 +316,7 @@ function PhotoGroup({ images }) {
             className={`overflow-hidden rounded-[1.2rem] bg-[#e7eef6] shadow-[0_10px_30px_rgba(39,54,71,0.08)] ${widthClass}`}
           >
             <img
-              src={resolveAsset(image.src)}
+              {...imageProps(resolveAsset(image.src), "(max-width: 640px) 100vw, 620px")}
               alt={image.alt || ""}
               loading="lazy"
               decoding="async"
@@ -583,8 +584,8 @@ export default function ArticlePage({ article, post, logoSrc }) {
   const relatedDestination = content.relatedDestination ?? null;
 
   const relatedDestinationPath = relatedDestination
-    ? `/destinazioni/${relatedDestination.slug}`
-    : "/destinazioni";
+    ? `/destinazioni/${relatedDestination.slug}/`
+    : "/destinazioni/";
 
   const sectionImages = new Set(
     [
@@ -609,7 +610,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
         <article data-editorial-revision={content.editorialRevision}>
           <header className="mx-auto max-w-5xl px-5 pb-10 pt-12 text-center md:px-8 md:pb-14 md:pt-20">
             <Link
-              to="/articoli"
+              to="/articoli/"
               className="text-xs font-black uppercase tracking-[0.2em] text-[#0b67d8] transition hover:text-[#0d2c59]"
             >
               Racconti di viaggio
@@ -640,7 +641,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
                 }`}
               >
                 <img
-                  src={resolveAsset(content.heroImage)}
+                  {...imageProps(resolveAsset(content.heroImage), content.heroAspect ? "(max-width: 640px) 100vw, 560px" : "100vw")}
                   alt={content.heroAlt}
                   fetchPriority="high"
                   style={content.heroAspect ? { aspectRatio: content.heroAspect } : undefined}
@@ -702,7 +703,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
                       className="overflow-hidden rounded-[1.4rem] bg-[#e7eef6]"
                     >
                       <img
-                        src={resolveAsset(image.src)}
+                        {...imageProps(resolveAsset(image.src), "(max-width: 640px) 100vw, 620px")}
                         alt={
                           image.alt ||
                           `${content.title}, fotografia ${index + 1}`

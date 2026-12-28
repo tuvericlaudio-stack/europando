@@ -1,3 +1,4 @@
+import { imageProps } from "../utils/images";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -112,7 +113,7 @@ export default function DestinationPage({ logoSrc, destination }) {
         >
           <Link to="/" className="hover:text-[#0b67d8]">Home</Link>
           <span aria-hidden="true">›</span>
-          <Link to="/destinazioni" className="hover:text-[#0b67d8]">Destinazioni</Link>
+          <Link to="/destinazioni/" className="hover:text-[#0b67d8]">Destinazioni</Link>
           {country && (
             <>
               <span aria-hidden="true">›</span>
@@ -126,7 +127,7 @@ export default function DestinationPage({ logoSrc, destination }) {
         <section className="mt-4 overflow-hidden rounded-[1.45rem] border border-[#dbe6f1] bg-white">
           <div className="relative aspect-[16/6] min-h-[220px] max-h-[390px] overflow-hidden">
             <img
-              src={destination.image}
+              {...imageProps(destination.image)}
               alt={`Veduta di ${destination.name}`}
               className="h-full w-full object-cover"
               fetchPriority="high"
@@ -228,7 +229,7 @@ export default function DestinationPage({ logoSrc, destination }) {
                   >
                     <div className="relative aspect-[16/9] overflow-hidden bg-[#dbe7f2]">
                       <img
-                        src={day.image ?? destination.image}
+                        {...imageProps(day.image ?? destination.image, "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw")}
                         alt={`${destination.name}, giorno ${index + 1}`}
                         loading="lazy"
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
@@ -411,7 +412,7 @@ export default function DestinationPage({ logoSrc, destination }) {
               {destination.gallery.map((image, index) => (
                 <figure key={`${image}-${index}`} className="aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-[#dfe8f2]">
                   <img
-                    src={image}
+                    {...imageProps(image, "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw")}
                     alt={`${destination.name}, fotografia ${index + 1}`}
                     loading="lazy"
                     decoding="async"
@@ -457,7 +458,7 @@ export default function DestinationPage({ logoSrc, destination }) {
 
               <div className="p-7 pt-0 md:p-9 md:pl-0">
                 <Link
-                  to="/articoli/bucarest-ci-ha-sorpresi"
+                  to="/articoli/bucarest-ci-ha-sorpresi/"
                   className="inline-flex min-h-12 items-center rounded-full bg-white px-6 py-3 text-sm font-black text-[#0d2c59] transition hover:-translate-y-0.5"
                 >
                   Leggi il racconto →

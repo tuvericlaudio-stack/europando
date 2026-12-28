@@ -1,0 +1,178 @@
+{
+  "logo-europando.png": {
+    "src": "optimized/logo-europando.webp",
+    "width": 300,
+    "height": 200
+  },
+  "hero-europando.png": {
+    "src": "optimized/hero-europando.webp",
+    "width": 1536,
+    "height": 1024,
+    "small": "optimized/hero-europando-640.webp"
+  },
+  "bucarest-article-arco-trionfo.jpg": {
+    "src": "bucarest-article-arco-trionfo.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-arco-trionfo-640.webp"
+  },
+  "bucarest-article-ateneul.jpg": {
+    "src": "bucarest-article-ateneul.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-ateneul-640.webp"
+  },
+  "bucarest-article-bici-herastrau.jpg": {
+    "src": "bucarest-article-bici-herastrau.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-bici-herastrau-640.webp"
+  },
+  "bucarest-article-carturesti.jpg": {
+    "src": "bucarest-article-carturesti.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-carturesti-640.webp"
+  },
+  "bucarest-article-colazione-finale.jpg": {
+    "src": "bucarest-article-colazione-finale.jpg",
+    "width": 1200,
+    "height": 669,
+    "small": "optimized/bucarest-article-colazione-finale-640.webp"
+  },
+  "bucarest-article-colazione.jpg": {
+    "src": "bucarest-article-colazione.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-colazione-640.webp"
+  },
+  "bucarest-article-hanul-1.jpg": {
+    "src": "bucarest-article-hanul-1.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-hanul-1-640.webp"
+  },
+  "bucarest-article-hanul-2.jpg": {
+    "src": "bucarest-article-hanul-2.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-hanul-2-640.webp"
+  },
+  "bucarest-article-intro.jpg": {
+    "src": "bucarest-article-intro.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-intro-640.webp"
+  },
+  "bucarest-article-memorial-jackson.jpg": {
+    "src": "bucarest-article-memorial-jackson.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-memorial-jackson-640.webp"
+  },
+  "bucarest-article-parlamento.jpg": {
+    "src": "bucarest-article-parlamento.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-parlamento-640.webp"
+  },
+  "bucarest-article-pastrami.jpg": {
+    "src": "bucarest-article-pastrami.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-pastrami-640.webp"
+  },
+  "bucarest-article-pedalo-tramonto.jpg": {
+    "src": "bucarest-article-pedalo-tramonto.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-pedalo-tramonto-640.webp"
+  },
+  "bucarest-article-stavropoleos.jpg": {
+    "src": "bucarest-article-stavropoleos.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-stavropoleos-640.webp"
+  },
+  "bucarest-article-strada-ombrele.jpg": {
+    "src": "bucarest-article-strada-ombrele.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-strada-ombrele-640.webp"
+  },
+  "bucarest-article-victoriei.jpg": {
+    "src": "bucarest-article-victoriei.jpg",
+    "width": 1000,
+    "height": 1333,
+    "small": "optimized/bucarest-article-victoriei-640.webp"
+  },
+  "bucarest-gallery-1.jpg": {
+    "src": "bucarest-gallery-1.jpg",
+    "width": 1200,
+    "height": 1600,
+    "small": "optimized/bucarest-gallery-1-640.webp"
+  },
+  "bucarest-gallery-2.jpg": {
+    "src": "bucarest-gallery-2.jpg",
+    "width": 1200,
+    "height": 1600,
+    "small": "optimized/bucarest-gallery-2-640.webp"
+  },
+  "bucarest-gallery-3.jpg": {
+    "src": "bucarest-gallery-3.jpg",
+    "width": 1200,
+    "height": 1600,
+    "small": "optimized/bucarest-gallery-3-640.webp"
+  },
+  "bucarest-hero.jpg": {
+    "src": "bucarest-hero.jpg",
+    "width": 1200,
+    "height": 1600,
+    "small": "optimized/bucarest-hero-640.webp"
+  },
+  "irlanda-2025/giorno-1.png": {
+    "src": "optimized/irlanda-2025/giorno-1.webp",
+    "width": 520,
+    "height": 310
+  },
+  "irlanda-2025/giorno-2.png": {
+    "src": "optimized/irlanda-2025/giorno-2.webp",
+    "width": 520,
+    "height": 310
+  },
+  "irlanda-2025/giorno-3.png": {
+    "src": "optimized/irlanda-2025/giorno-3.webp",
+    "width": 520,
+    "height": 310
+  },
+  "irlanda-2025/giorno-4.png": {
+    "src": "optimized/irlanda-2025/giorno-4.webp",
+    "width": 520,
+    "height": 310
+  },
+  "irlanda-2025/giorno-5.png": {
+    "src": "optimized/irlanda-2025/giorno-5.webp",
+    "width": 520,
+    "height": 310
+  },
+  "irlanda-2025/giorno-6.png": {
+    "src": "optimized/irlanda-2025/giorno-6.webp",
+    "width": 520,
+    "height": 310
+  },
+  "irlanda-2025/giorno-7.png": {
+    "src": "optimized/irlanda-2025/giorno-7.webp",
+    "width": 520,
+    "height": 310
+  },
+  "irlanda-2025/giorno-8.png": {
+    "src": "optimized/irlanda-2025/giorno-8.webp",
+    "width": 520,
+    "height": 310
+  },
+  "irlanda-2025/hero.png": {
+    "src": "optimized/irlanda-2025/hero.webp",
+    "width": 960,
+    "height": 840
+  }
+}

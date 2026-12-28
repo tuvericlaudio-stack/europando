@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 
 const NAVIGATION_ITEMS = [
   { to: "/", label: "Home" },
-  { to: "/destinazioni", label: "Destinazioni" },
-  { to: "/articoli", label: "Articoli" },
+  { to: "/destinazioni/", label: "Destinazioni" },
+  { to: "/articoli/", label: "Articoli" },
 ];
 
 export default function Footer() {

@@ -1,3 +1,4 @@
+import { imageProps } from "../utils/images";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -8,9 +9,9 @@ const MOBILE_LINK_CLASS =
   "flex min-h-14 items-center justify-between border-b border-[#dce6f2] py-4 text-left text-sm font-black text-[#11244a]";
 
 const NAVIGATION_ITEMS = [
-  { to: "/destinazioni", label: "Destinazioni" },
-  { to: "/articoli", label: "Itinerari" },
-  { to: "/articoli", label: "Esperienze" },
+  { to: "/destinazioni/", label: "Destinazioni" },
+  { to: "/articoli/", label: "Itinerari" },
+  { to: "/articoli/", label: "Esperienze" },
 ];
 
 export default function Header({ logoSrc }) {
@@ -28,7 +29,7 @@ export default function Header({ logoSrc }) {
           aria-label="Vai alla homepage di Europando"
         >
           <img
-            src={logoSrc}
+            {...imageProps(logoSrc)}
             alt="Europando"
             className="h-11 w-auto object-contain md:h-12"
           />
@@ -52,7 +53,7 @@ export default function Header({ logoSrc }) {
           </nav>
 
           <Link
-            to="/destinazioni"
+            to="/destinazioni/"
             onClick={closeMenu}
             className="inline-flex min-h-11 items-center rounded-full bg-[#0b67d8] px-5 py-3 text-xs font-black uppercase tracking-[0.1em] text-white transition hover:-translate-y-0.5 hover:bg-[#0857b7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0b67d8] focus-visible:ring-offset-2"
           >

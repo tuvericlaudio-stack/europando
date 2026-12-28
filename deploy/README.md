@@ -247,3 +247,15 @@ GitHub Pages in *Settings → Pages* e disabilitare il workflow
 Se invece qualche indirizzo `github.io` fosse già indicizzato, conviene
 sostituire il contenuto pubblicato su Pages con una pagina che rimanda al nuovo
 dominio, e tenerla lì qualche mese.
+
+### Uniformare il dominio www
+
+Il sito dichiara `https://europando.it/` come dominio canonico. Se il VPS
+risponde ancora 200 anche per `www.europando.it`, separare il vhost dell'alias
+in nginx e rispondere con `return 301 https://europando.it$request_uri;`
+sia sulla porta HTTP sia su HTTPS, lasciando invariato il vhost del dominio
+principale. Su HTTPS mantenere il certificato valido anche per www e usare
+i percorsi effettivi creati da Certbot. Non sovrascrivere alla cieca la
+configurazione in produzione: verificarla con `nginx -T`, fare un backup,
+eseguire `nginx -t` e solo allora ricaricare nginx. Controllare anche un
+URL profondo con query string. Il deploy applicativo non modifica nginx.

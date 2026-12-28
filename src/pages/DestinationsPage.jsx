@@ -1,3 +1,4 @@
+import { imageProps } from "../utils/images";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -54,12 +55,12 @@ export default function DestinationsPage({ logoSrc, destinations }) {
                   className="group grid overflow-hidden rounded-[2rem] border border-[#dce6f1] bg-white lg:grid-cols-[1.25fr_0.75fr]"
                 >
                   <Link
-                    to={`/destinazioni/${destination.slug}`}
+                    to={`/destinazioni/${destination.slug}/`}
                     className="relative block min-h-[400px] overflow-hidden text-left md:min-h-[520px]"
                     aria-label={`Apri la guida di ${destination.name}`}
                   >
                     <img
-                      src={destination.image}
+                      {...imageProps(destination.image, "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw")}
                       alt={`Veduta di ${destination.name}`}
                       loading={index === 0 ? "eager" : "lazy"}
                       className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]"
@@ -96,7 +97,7 @@ export default function DestinationsPage({ logoSrc, destinations }) {
                     </div>
 
                     <h2 className="mt-5 text-4xl font-black tracking-[-0.05em] text-[#0d2c59] md:text-5xl">
-                      <Link to={`/destinazioni/${destination.slug}`}>
+                      <Link to={`/destinazioni/${destination.slug}/`}>
                         {destination.name}
                       </Link>
                     </h2>
@@ -113,7 +114,7 @@ export default function DestinationsPage({ logoSrc, destinations }) {
 
                     <div className="mt-9">
                       <Link
-                        to={`/destinazioni/${destination.slug}`}
+                        to={`/destinazioni/${destination.slug}/`}
                         className="inline-flex min-h-12 items-center rounded-full bg-[#0d2c59] px-7 py-3.5 text-sm font-black uppercase tracking-[0.13em] text-white transition hover:-translate-y-0.5 hover:bg-[#0857b7]"
                       >
                         Leggi la guida

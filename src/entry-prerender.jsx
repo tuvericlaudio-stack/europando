@@ -5,6 +5,7 @@ import App from "./App";
 import { siteConfig } from "./config/site";
 import { getBasePath } from "./utils/router";
 import { buildNotFoundSeo, getPrerenderRoutes } from "./utils/seo";
+import { canonicalUrl, absoluteImageUrl } from "./utils/seoUrls";
 
 const escapeHtml = (value = "") =>
   String(value)
@@ -13,45 +14,11 @@ const escapeHtml = (value = "") =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
-const siteUrl = siteConfig.defaultSiteUrl.endsWith("/")
-  ? siteConfig.defaultSiteUrl
-  : `${siteConfig.defaultSiteUrl}/`;
-
-const toAbsoluteUrl = (path = "/") =>
-  new URL(path === "/" ? "" : path.replace(/^\/+/, ""), siteUrl).toString();
-
-// Ogni pagina è servita come cartella con index.html: senza slash finale
-// GitHub Pages redirige, e la canonical dichiarata non coinciderebbe con
-// l'indirizzo effettivo.
-const toCanonicalUrl = (path = "/") => {
-  const url = toAbsoluteUrl(path);
-  return url.endsWith("/") ? url : `${url}/`;
-};
-
-const toAbsoluteImageUrl = (image) => {
-  if (!image) {
-    return siteConfig.defaultSocialImage;
-  }
-
-  if (image.startsWith("http://") || image.startsWith("https://")) {
-    return image;
-  }
-
-  // Le immagini risolte lato client contengono già il base path del sito.
-  const basePath = getBasePath();
-  const relative =
-    basePath !== "/" && image.startsWith(basePath)
-      ? image.slice(basePath.length)
-      : image;
-
-  return toAbsoluteUrl(relative);
-};
-
 // Gli stessi tag che il componente Seo scrive a runtime, qui resi statici:
 // i crawler dei social non eseguono JavaScript e leggono solo questo.
 const renderHead = (seo) => {
-  const canonical = toCanonicalUrl(seo.path);
-  const imageUrl = toAbsoluteImageUrl(seo.image);
+  const canonical = canonicalUrl(seo.path);
+  const imageUrl = absoluteImageUrl(seo.image);
   const description = seo.description ?? siteConfig.description;
 
   const robots = seo.robots ?? "index,follow";
@@ -105,16 +72,17 @@ export const notFoundPage = {
 
 export function renderRoute(seo) {
   const basePath = getBasePath();
+  const routerBase = basePath === "/" ? "/" : `${basePath}/`;
 
   // Senza basename i link generati perderebbero il prefisso del sito
   // (/articoli invece di /europando/articoli) e non combacerebbero con il
   // markup che React ricostruisce nel browser.
   const location =
-    basePath === "/" ? seo.path : `${basePath}${seo.path === "/" ? "" : seo.path}`;
+    basePath === "/" ? seo.path : `${basePath}${seo.path}`;
 
   const html = renderToString(
     <StrictMode>
-      <StaticRouter basename={basePath} location={location}>
+      <StaticRouter basename={routerBase} location={location}>
         <App />
       </StaticRouter>
     </StrictMode>
@@ -130,7 +98,7 @@ export function renderRoute(seo) {
 export function buildSitemap(seoRoutes = routes) {
   const urls = seoRoutes
     .filter((seo) => !(seo.robots ?? "").includes("noindex"))
-    .map((seo) => `  <url>\n    <loc>${escapeHtml(toCanonicalUrl(seo.path))}</loc>\n  </url>`)
+    .map((seo) => `  <url>\n    <loc>${escapeHtml(canonicalUrl(seo.path))}</loc>\n  </url>`)
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
