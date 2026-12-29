@@ -131,33 +131,111 @@ export const featuredPosts = [
   },
   {
     slug: "dove-mangiare-bucarest",
-    status: CONTENT_STATUS.DRAFT,
-    title: "Dove mangiare a Bucarest",
+    status: CONTENT_STATUS.PUBLISHED,
+    title: "Dove mangiare a Bucarest: 6 locali che abbiamo provato",
     category: "Travel Guide",
-    excerpt:
-      "Qui inserirai l'estratto: una selezione di colazioni, street food e ristoranti per orientarsi a Bucarest senza tentativi a vuoto.",
-    meta: "6 min lettura",
-    image: asset("bucarest-hero.jpg"),
-    heroTitle: "Dove mangiare a Bucarest, senza tentativi a vuoto.",
-    intro:
-      "Qui inserirai l'introduzione: a chi è rivolto l'articolo e come si collega alla guida principale su Bucarest.",
-    sections: [
-      {
-        title: "Colazione",
-        text:
-          "Qui inserirai il testo sulla colazione: locali consigliati, zone, cosa aspettarsi. Punto di partenza: la lista già raccolta nella guida di Bucarest (Luca, 5 to go, Ted's Coffee, Café Van Gogh, Coftale, Gram Bistro).",
-      },
-      {
-        title: "Street food",
-        text:
-          "Qui inserirai il testo sullo street food: locali, piatti tipici, prezzi indicativi. Punto di partenza: Luca, Gyros Thessalonikis, In House Pastrami.",
-      },
-      {
-        title: "Ristoranti",
-        text:
-          "Qui inserirai il testo sui ristoranti: quando sceglierli, fascia di prezzo, atmosfera. Punto di partenza: Hanu lui Manuc, Caru cu Bere, Simbio, Beraria H Herastrau.",
-      },
+    author: "Europando",
+    date: "Viaggio: aprile 2026",
+    readingTime: "4 minuti di lettura",
+    meta: "4 min lettura",
+    excerpt: "Un panino da pochi euro, una cena con musica dal vivo e un cocktail sui tetti di Bucarest. I sei locali in cui abbiamo mangiato durante il nostro viaggio.",
+    heroImage: "/bucarest-article-victoriei.jpg",
+    heroAlt: "Calea Victoriei durante il nostro viaggio a Bucarest",
+    heroCaption: "Una passeggiata lungo Calea Victoriei, aprile 2026.",
+    heroAspect: "1000/1333",
+    intro: "Una sera a Bucarest abbiamo cenato da Luca spendendo pochi euro. Poco dopo eravamo seduti dentro una bolla trasparente, con un cocktail e un piatto di papanași davanti. Ci piace viaggiare così: a volte basta un panino, altre volte ci concediamo una serata particolare. Durante il ponte del 25 aprile abbiamo provato questi sei locali. Se state organizzando un weekend a Bucarest, vi lasciamo i nostri indirizzi e qualche consiglio.",
+    quickGuide: [
+      { name: "Coftale Coffee Shop", id: "coftale", moment: "Colazione", detail: "Caffetteria e pancake", icon: "coffee" },
+      { name: "Gram Bistro", id: "gram", moment: "Colazione", detail: "Prima di ripartire", icon: "coffee" },
+      { name: "Luca", id: "luca", moment: "Pasto veloce", detail: "Pochi euro nella nostra esperienza", icon: "food" },
+      { name: "In House Pastrami", id: "pastrami", moment: "Pranzo", detail: "Sandwich di pastrami", icon: "food" },
+      { name: "Hanu’ lui Manuc", id: "manuc", moment: "Cena", detail: "Cucina rumena e atmosfera", icon: "food" },
+      { name: "Linea / Closer to the Moon", id: "linea", moment: "Dopo cena", detail: "Cocktail, dolce e vista", icon: "drink" },
     ],
+    sections: [
+      { title: "Dove fare colazione a Bucarest" },
+      {
+        title: "Coftale Coffee Shop",
+        id: "coftale",
+        level: 3,
+        paragraphs: [
+          "Da fuori non sembra niente di che, ma vale davvero la pena entrare. Abbiamo iniziato qui il nostro primo giorno intero a Bucarest, con i pancake che vedete in foto.",
+          "Da qui siamo andati a vedere la strada degli ombrelli e poi la libreria Cărturești Carusel. Coftale non è proprio in centro, ma se volete fare una colazione con calma prima di iniziare il giro della città, secondo noi merita."
+        ],
+        images: [{ src: "/bucarest-article-colazione.jpg", alt: "Pancake serviti durante la colazione da Coftale Coffee Shop", caption: "La nostra colazione da Coftale, aprile 2026.", aspect: "1000/1333", afterParagraph: 0 }],
+        practical: { address: "Strada Ștefan Mihăileanu 42, Bucarest", note: "Controllate gli orari prima di andare.", url: "https://www.vereda.guide/bucharest/coftale", label: "Scheda del locale" }
+      },
+      {
+        title: "Gram Bistro",
+        id: "gram",
+        level: 3,
+        paragraphs: [
+          "Gram Bistro ce l’eravamo lasciato per l’ultima mattina. Ci tenevamo a provare anche questa colazione prima di salutare Bucarest.",
+          "Lo trovate a due passi da Piața Victoriei. Quella mattina, sapendo di dover raggiungere l’aeroporto più tardi, ci siamo goduti la colazione e per pranzo ci siamo organizzati con qualcosa da asporto."
+        ],
+        images: [{ src: "/bucarest-article-colazione-finale.jpg", alt: "I piatti della nostra ultima colazione da Gram Bistro", caption: "L’ultima colazione prima del rientro.", aspect: "1200/669", afterParagraph: 0 }],
+        practical: { address: "Nicolae Titulescu 6–8, Bucarest", url: "https://www.grambistro.ro/", label: "Sito ufficiale" }
+      },
+      { title: "Dove mangiare spendendo poco a Bucarest" },
+      {
+        title: "Luca",
+        id: "luca",
+        level: 3,
+        paragraphs: [
+          "Se avete in programma di girare Bucarest per tutto il giorno, segnatevi Luca. È una catena di panini, hot dog e prodotti da forno che trovate in diversi punti della città. Noi ci abbiamo cenato una sera per pochi euro, prima di andare a bere qualcosa da Linea.",
+          "Ci siamo tornati anche l’ultimo giorno per prendere il pranzo da portare via. Quando si viaggia per pochi giorni è comodo avere un posto del genere: non avete bisogno di sedervi al ristorante a ogni pasto e vi rimane qualcosa in più per il resto del viaggio."
+        ],
+        practical: { note: "Diversi punti vendita a Bucarest.", url: "https://lucatraditie.ro/", label: "Sito della catena" }
+      },
+      { title: "Dove mangiare il pastrami a Bucarest" },
+      {
+        title: "In House Pastrami",
+        id: "pastrami",
+        level: 3,
+        paragraphs: [
+          "Domenica mattina abbiamo noleggiato le bici al parco Herăstrău. Per pranzo abbiamo cambiato completamente genere e siamo andati da In House Pastrami. Il sandwich che abbiamo mangiato quel giorno lo vedete qui sotto.",
+          "Vi lasciamo l’indirizzo esatto del locale in cui siamo stati, perché ne esiste anche un altro: Strada Speranței 1, nei pressi di Piața Rosetti. Se amate il pastrami, mettetelo in lista."
+        ],
+        images: [{ src: "/bucarest-article-pastrami.jpg", alt: "Il sandwich di pastrami che abbiamo provato da In House Pastrami", caption: "Il nostro pranzo da In House Pastrami, aprile 2026.", aspect: "1000/1333", afterParagraph: 0 }],
+        practical: { address: "Strada Speranței 1, 030167 Bucarest", url: "https://pastrami.ro/", label: "Sito ufficiale e menù" }
+      },
+      { title: "Dove provare la cucina tradizionale rumena" },
+      {
+        title: "Hanu’ lui Manuc",
+        id: "manuc",
+        level: 3,
+        paragraphs: [
+          "Siamo arrivati a Bucarest verso sera e abbiamo subito scelto Hanu’ lui Manuc per cena. Non ci aspettavamo di trovare un cortile così animato: tavoli pieni, musica dal vivo e gente che ballava. Il nostro primo contatto con la città è stato proprio questo.",
+          "I prezzi ci sono sembrati nella media. Più che per una singola portata, però, ci torneremmo per la serata in sé. Finito di mangiare, uscite nel Centrul Vechi e fatevi un giro senza una meta: noi abbiamo trovato la stessa voglia di far festa anche nelle strade del centro."
+        ],
+        images: [{ src: "/bucarest-article-hanul-1.jpg", alt: "Un piatto della nostra prima cena tradizionale da Hanu’ lui Manuc", caption: "Il piatto fotografato durante la prima cena a Bucarest.", aspect: "1000/1333", afterParagraph: 0 }, { src: "/bucarest-article-hanul-2.jpg", alt: "Il cortile di Hanu’ lui Manuc illuminato e affollato di sera", caption: "Il cortile durante la nostra cena.", aspect: "1000/1333", afterParagraph: 0 }],
+        practical: { address: "Strada Franceză 62–64, Bucarest", note: "Se vi interessa la musica dal vivo, chiedete quando è prevista.", url: "https://hanumanucrestaurant.ro/en/contact/", label: "Sito ufficiale e prenotazioni" }
+      },
+      { title: "Dove bere un cocktail con vista" },
+      {
+        title: "Linea / Closer to the Moon",
+        id: "linea",
+        level: 3,
+        paragraphs: [
+          "Dopo la cena veloce da Luca siamo saliti da Linea, un rooftop in pieno centro. È stata una delle esperienze più belle del viaggio: ci siamo seduti dentro una bolla trasparente e davanti a noi c’era la chiesa Zlătari illuminata.",
+          "Abbiamo preso un cocktail e i papanași, i dolci tipici rumeni. Potete anche cenare da Linea, ma noi vi consigliamo di fare come abbiamo fatto quella sera: mangiare altrove e salire per il dopo cena. Se vi piacerebbe sedervi all’interno di una bolla, informatevi sulla disponibilità prima di prenotare."
+        ],
+        practical: { address: "Strada Lipscani 17, Bucarest", url: "https://booklinea.me/", label: "Sito ufficiale e prenotazioni" }
+      },
+      {
+        title: "Quale locale scegliere durante un weekend a Bucarest",
+        paragraphs: [
+          "Se dovessimo rifare quel weekend, ripeteremmo volentieri le prime due serate: cena tradizionale da Hanu’ lui Manuc appena arrivati e, il giorno dopo, Luca e cocktail da Linea. Per noi è stato un ottimo modo per conoscere due aspetti della vita serale di Bucarest, senza spendere troppo ogni sera.",
+          "Gli indirizzi sono stati ricontrollati il 29 dicembre 2026. Per i prezzi, gli orari e le prenotazioni consultate i siti dei locali: possono essere cambiati rispetto al nostro viaggio di aprile."
+        ],
+        links: [{ to: "/articoli/bucarest-ci-ha-sorpresi/", label: "Leggi il nostro racconto: Bucarest ci ha sorpresi" }]
+      }
+    ],
+    relatedDestination: { slug: "bucarest", name: "Bucarest", text: "Nella guida di Bucarest trovi l’itinerario giorno per giorno, cosa vedere, come spostarti e i consigli che abbiamo raccolto durante il viaggio." },
+    seo: {
+      title: "Dove mangiare a Bucarest: 6 locali provati | Europando",
+      description: "Dove mangiare a Bucarest? Sei locali provati durante il nostro viaggio: cucina rumena, colazioni, street food e rooftop, con consigli pratici.",
+    },
   },
   {
     slug: "bucarest-in-2-giorni",

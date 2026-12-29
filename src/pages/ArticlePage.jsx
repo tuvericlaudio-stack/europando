@@ -434,13 +434,14 @@ function TravelTip({ children }) {
 
 function ArticleSection({ section }) {
   const imageGroups = groupSectionImages(section);
+  const Heading = section.level === 3 ? "h3" : "h2";
 
   return (
-    <section>
+    <section id={section.id} className={section.id ? "scroll-mt-28" : undefined}>
       {section.title && (
-        <h2 className="text-3xl font-black leading-tight tracking-[-0.035em] text-[#173c60] sm:text-4xl">
+        <Heading className={section.level === 3 ? "text-2xl font-black leading-tight text-[#173c60] sm:text-3xl" : "text-3xl font-black leading-tight tracking-[-0.035em] text-[#173c60] sm:text-4xl"}>
           {section.title}
-        </h2>
+        </Heading>
       )}
 
       {section.paragraphs?.length > 0 && (
@@ -457,10 +458,53 @@ function ArticleSection({ section }) {
 
       <PhotoGroup images={imageGroups.get(-1)} />
 
+      {section.practical && (
+        <aside className="mt-6 rounded-[1.2rem] border border-[#e6ded1] bg-white p-5 text-sm leading-6 text-[#48596c]">
+          <div className="flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eaf3ff] text-[#194d79]"><TripFactIcon type="place" /></span>
+            <div className="min-w-0">
+              {section.practical.address && <p className="font-bold text-[#173c60]">{section.practical.address}</p>}
+              {section.practical.note && <p className="mt-1">{section.practical.note}</p>}
+              <a href={section.practical.url} className="mt-2 inline-block font-bold text-[#194d79] underline underline-offset-4" target="_blank" rel="noopener noreferrer">{section.practical.label} <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </aside>
+      )}
+
+      {section.links?.map((link) => (
+        <Link key={link.to} to={link.to} className="mt-7 block font-bold text-[#194d79] underline underline-offset-4">{link.label} →</Link>
+      ))}
+
       <PersonalNote>{section.quote}</PersonalNote>
 
       <TravelTip>{section.tip}</TravelTip>
     </section>
+  );
+}
+
+function QuickGuide({ places }) {
+  if (!places?.length) return null;
+  return (
+    <nav aria-label="I sei locali in breve" className="mt-10 rounded-[1.5rem] border border-[#e6ded1] bg-white p-5 shadow-[0_14px_38px_rgba(39,54,71,0.06)] sm:p-7">
+      <h2 className="text-2xl font-black tracking-tight text-[#173c60]">I sei locali in breve</h2>
+      <p className="mt-2 text-sm leading-6 text-[#627083]">Scegli una tappa in base al momento della giornata.</p>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        {places.map((place) => (
+          <a key={place.id} href={`#${place.id}`} className="group flex items-start gap-3 rounded-xl border border-[#dce6f1] p-3 transition hover:bg-[#eef5fc] focus-visible:ring-2 focus-visible:ring-[#194d79]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf3ff] text-[#194d79]">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                {place.icon === "coffee" ? <><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8ZM17 9h2a2 2 0 0 1 0 4h-2M3 21h16M8 3v2m5-2v2" /></> : place.icon === "drink" ? <><path d="M3 4h18l-9 10L3 4ZM12 14v7M8 21h8M6 8h12" /></> : <><path d="M5 3v8a3 3 0 0 0 6 0V3M8 3v19M19 3c-3 2-4 5-4 9h4v10" /></>}
+              </svg>
+            </span>
+            <span className="min-w-0">
+              <span className="block text-xs font-bold text-[#194d79]">{place.moment}</span>
+              <span className="mt-1 block font-black leading-snug text-[#173c60]">{place.name}</span>
+              <span className="mt-1 block text-xs leading-5 text-[#627083]">{place.detail}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </nav>
   );
 }
 
@@ -606,7 +650,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
               to="/articoli/"
               className="text-xs font-black uppercase tracking-[0.2em] text-[#194d79] transition hover:text-[#173c60]"
             >
-              Racconti di viaggio
+              {content.quickGuide ? "Approfondimenti di viaggio" : "Racconti di viaggio"}
             </Link>
 
             <h1 className="journal-title mx-auto mt-6 max-w-4xl text-4xl font-black leading-[1.02] tracking-[-0.05em] text-[#173c60] sm:text-5xl md:text-7xl">
@@ -645,6 +689,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
                   }
                 />
               </div>
+              {content.heroCaption && <figcaption className="mx-auto mt-3 max-w-[560px] text-center text-sm text-[#627083]">{content.heroCaption}</figcaption>}
             </figure>
           )}
 
@@ -659,6 +704,8 @@ export default function ArticlePage({ article, post, logoSrc }) {
               </p>
             )}
 
+            <QuickGuide places={content.quickGuide} />
+
             <div className="mt-16">
               {content.days.length > 0 ? (
                 content.days.map((day, index) => (
@@ -671,7 +718,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
               ) : (
                 content.sections.map((section, index) => (
                   <div key={`${section.title}-${index}`}>
-                    {index > 0 && <RouteDivider />}
+                    {index > 0 && (section.level === 3 ? <div className="mt-10" /> : <RouteDivider />)}
 
                     <ArticleSection section={section} />
                   </div>

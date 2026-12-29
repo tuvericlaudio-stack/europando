@@ -292,6 +292,14 @@ export default function DestinationPage({ logoSrc, destination }) {
                 </div>
               </div>
               )}
+            {destination.foodGuide.articleLink && (
+                <Link
+                  to={destination.foodGuide.articleLink.to}
+                  className="mt-5 block font-bold text-[#194d79] underline underline-offset-4"
+                >
+                  {destination.foodGuide.articleLink.label} →
+                </Link>
+              )}
             </InfoCard>
           )}
 
