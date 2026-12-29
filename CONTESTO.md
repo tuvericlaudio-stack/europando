@@ -4,7 +4,9 @@ Documento di passaggio di consegne. Serve a chi riprende il lavoro senza aver
 seguito quello fatto finora: una nuova chat, un altro collaboratore, o me stesso
 tra qualche mese.
 
-Aggiornato al 28 dicembre 2026: guida Irlanda 2025 e dismissione della redazione web.
+Aggiornato al 29 dicembre 2026: pubblicazione BUC-02, approfondimento dove mangiare a Bucarest, approvato dal proprietario.
+
+Aggiornamento del 28 dicembre 2026: guida Irlanda 2025 e dismissione della redazione web.
 
 Aggiornamento precedente al 5 ottobre 2026: nuova identità grafica uniforme, home con ricerca funzionante e pagina Bucarest ridisegnata.
 
@@ -51,23 +53,23 @@ Sono pochi, ed è il dato che condiziona ogni ragionamento sulla monetizzazione:
 | Bucarest | guida destinazione | pubblicata, completa |
 | "Bucarest ci ha sorpresi" | racconto lungo, 4 giorni | pubblicato, riscritto il 31 luglio 2026 |
 | Irlanda | guida destinazione, 8 giorni | pubblicata |
+| Dove mangiare a Bucarest: 6 locali che abbiamo provato (BUC-02) | approfondimento, 6 locali | pubblicato |
 | Oslo e altre 2 destinazioni | — | in bozza (`draft`), non visibili |
 
-In totale: 3 pagine di contenuto reale pubblicate (più home, archivio articoli,
+In totale: 4 pagine di contenuto reale pubblicate (più home, archivio articoli,
 archivio destinazioni e 404).
 
 **Palma e Puglia sono state rimesse in `draft`** (29 luglio 2026): tre
 paragrafi non si posizionano su Google e segnalano un sito sottile. Restano
 in `src/data/posts.js`, pronte per essere completate e ripubblicate.
 
-**Nuovi scaffold in `draft` per articoli satellite su Bucarest**, in linea col
+**Scaffold rimanenti in `draft` per articoli satellite su Bucarest**, in linea col
 piano di sezione 5 (una guida forte + articoli satellite invece di nuove
 città superficiali). Struttura pronta con placeholder, da riempire con
 contenuto reale prima di pubblicare:
 
 | slug | argomento |
 | --- | --- |
-| `dove-mangiare-bucarest` | colazione, street food, ristoranti |
 | `bucarest-in-2-giorni` | versione weekend dell'itinerario |
 | `come-arrivare-muoversi-bucarest` | aeroporto, mezzi pubblici, taxi/app |
 | `bucarest-budget-basso` | viaggio economico |

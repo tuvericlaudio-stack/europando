@@ -139,6 +139,7 @@ export const destinations = [
       ],
     },
     foodGuide: {
+      articleLink: { to: "/articoli/dove-mangiare-bucarest/", label: "Dove mangiare a Bucarest: i 6 locali che abbiamo provato" },
       breakfast: [
         "Luca",
         "5 to go",
