@@ -31,8 +31,7 @@ export default function HomePage({
   }, [destinations, posts]);
 
   const normalizedQuery = query.trim().toLowerCase();
-  const featuredStory = posts[0];
-  const otherStories = posts.slice(1, 3);
+  const homeStories = posts.slice(0, 4);
 
   const suggestions = normalizedQuery
     ? searchItems
@@ -174,34 +173,30 @@ export default function HomePage({
               <h2 id="home-stories" className="journal-title">Racconti di viaggio</h2>
               <Link to="/articoli/" className="journal-section-link">Tutti i racconti <span aria-hidden="true">→</span></Link>
             </div>
-            {featuredStory ? (
-              <>
-                <Link to={`/articoli/${featuredStory.slug}/`} className={`journal-feature ${featuredStory.image ? "journal-feature--image" : ""}`}>
-                  {featuredStory.image && (
-                    <img
-                      {...imageProps(featuredStory.image, "(max-width: 767px) 100vw, 55vw")}
-                      alt={featuredStory.imageAlt}
-                      loading="lazy"
-                      className="journal-feature-image"
-                    />
-                  )}
-                  <div className="journal-feature-content">
-                    {featuredStory.meta && <p className="journal-feature-meta">{featuredStory.meta}</p>}
-                    <h3>{featuredStory.title}</h3>
-                    <p className="journal-feature-excerpt">{featuredStory.excerpt}</p>
-                    <span className="journal-feature-link">Leggi il racconto <span aria-hidden="true">→</span></span>
-                  </div>
-                </Link>
-                {otherStories.length > 0 && (
-                  <div className="journal-list mt-4">
-                    {otherStories.map((post) => (
-                      <Link key={post.slug} to={`/articoli/${post.slug}/`} className="journal-list-row">
-                        <span className="min-w-0 flex-1 font-semibold">{post.title}</span><span aria-hidden="true">→</span>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </>
+            {homeStories.length > 0 ? (
+              <div className="journal-story-grid">
+                {homeStories.map((post) => (
+                  <Link key={post.slug} to={`/articoli/${post.slug}/`} className="journal-story-card">
+                    {post.image && (
+                      <div className="journal-story-media">
+                        <img
+                          {...imageProps(post.image, "(max-width: 767px) 100vw, 50vw")}
+                          alt={post.imageAlt}
+                          loading="lazy"
+                          decoding="async"
+                          className="journal-story-image"
+                        />
+                      </div>
+                    )}
+                    <div className="journal-story-content">
+                      {post.meta && <p className="journal-story-meta">{post.meta}</p>}
+                      <h3>{post.title}</h3>
+                      {post.excerpt && <p className="journal-story-excerpt">{post.excerpt}</p>}
+                      <span className="journal-story-link">Leggi l’articolo <span aria-hidden="true">→</span></span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             ) : <p className="py-6 text-[#52616a]">I prossimi articoli sono in preparazione.</p>}
           </section>
         </div>
