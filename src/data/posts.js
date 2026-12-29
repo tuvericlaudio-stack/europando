@@ -226,7 +226,7 @@ export const featuredPosts = [
         title: "Quale locale scegliere durante un weekend a Bucarest",
         paragraphs: [
           "Se dovessimo rifare quel weekend, ripeteremmo volentieri le prime due serate: cena tradizionale da Hanu’ lui Manuc appena arrivati e, il giorno dopo, Luca e cocktail da Linea. Per noi è stato un ottimo modo per conoscere due aspetti della vita serale di Bucarest, senza spendere troppo ogni sera.",
-          "Gli indirizzi sono stati ricontrollati il 29 dicembre 2026. Per i prezzi, gli orari e le prenotazioni consultate i siti dei locali: possono essere cambiati rispetto al nostro viaggio di aprile."
+          "Per i prezzi, gli orari e le prenotazioni consultate i siti dei locali: possono essere cambiati rispetto al nostro viaggio di aprile."
         ],
         links: [{ to: "/articoli/bucarest-ci-ha-sorpresi/", label: "Leggi il nostro racconto: Bucarest ci ha sorpresi" }]
       }
