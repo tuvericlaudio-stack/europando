@@ -109,13 +109,14 @@ export const destinations = [
     ],
     practicalInfo: {
       airportToCenter: [
-        "Il bus 100 Express è la soluzione più economica: collega direttamente l’aeroporto al centro, è attivo 24 ore su 24 e ferma anche in punti utili come Piata Victoriei, Piata Romana e Piata Unirii.",
+        "Il bus 100 è la soluzione più economica: collega direttamente l’aeroporto al centro, è attivo 24 ore su 24 e ferma anche in punti utili come Piata Victoriei, Piata Romana e Piata Unirii.",
         "Dall’aeroporto di Bucarest OTP segui i cartelli Train / Tren / Gara CFR. La stazione si raggiunge a piedi in pochi minuti, senza navetta. Il treno collega Aeroport Henri Coandă con București Nord / Gara de Nord in circa 20–25 minuti. Da Gara de Nord puoi proseguire verso il centro con metro, bus o taxi.",
         "Taxi, Uber e Bolt sono la scelta più comoda se arrivi tardi, hai bagagli o vuoi un trasferimento diretto; conviene controllare il prezzo in app e scegliere la soluzione più conveniente.",
       ],
+      airportArticleLink: { to: "/articoli/come-arrivare-muoversi-bucarest/", label: "Aeroporto di Bucarest: come raggiungere il centro e viceversa" },
       prices: [
-        "Bus 100 Express: circa 0,60 €, con pagamento contactless direttamente a bordo.",
-        "Treno per Gara de Nord: circa 6 lei, cioè intorno a 1,21 €.",
+        "Bus 100: circa 0,56 € (3 lei), con pagamento contactless direttamente a bordo.",
+        "Treno per Gara de Nord (CFR Călători): circa 1,31 € (7 lei).",
         "Taxi, Uber e Bolt: il prezzo varia in base all’orario e al traffico, quindi conviene confrontare sempre al momento.",
       ],
       whereToStay: [
