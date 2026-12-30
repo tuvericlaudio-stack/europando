@@ -311,6 +311,11 @@ export default function DestinationPage({ logoSrc, destination }) {
                   Dall&apos;aeroporto
                 </p>
                 <div className="mt-3"><BulletList items={destination.practicalInfo.airportToCenter} /></div>
+                {destination.practicalInfo.airportArticleLink && (
+                  <Link to={destination.practicalInfo.airportArticleLink.to} className="mt-4 block font-bold text-[#194d79] underline underline-offset-4">
+                    {destination.practicalInfo.airportArticleLink.label} →
+                  </Link>
+                )}
               </div>}
             </InfoCard>
           )}

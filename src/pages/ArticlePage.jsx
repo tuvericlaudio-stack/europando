@@ -456,6 +456,18 @@ function ArticleSection({ section }) {
         </div>
       )}
 
+      {section.comparison && (
+        <div className="mt-7 overflow-hidden rounded-[1.2rem] border border-[#dce6f1] bg-white">
+          <table className="w-full table-fixed text-left text-xs leading-5 text-[#48596c] sm:text-sm sm:leading-6">
+            <thead className="bg-[#173c60] text-white">
+              <tr><th scope="col" className="w-[28%] px-2 py-4 sm:px-4">Mezzo</th><th scope="col" className="w-[30%] px-2 py-4 sm:px-4">Costo</th><th scope="col" className="px-2 py-4 sm:px-4">Quando conviene</th></tr>
+            </thead>
+            <tbody>{section.comparison.map(([name, cost, detail]) => <tr key={name} className="border-b border-[#e6ded1] last:border-0"><th scope="row" className="px-2 py-4 align-top text-[#173c60] sm:px-4">{name}</th><td className="px-2 py-4 align-top font-bold text-[#194d79] sm:px-4">{cost}</td><td className="px-2 py-4 align-top sm:px-4">{detail}</td></tr>)}</tbody>
+          </table>
+        </div>
+      )}
+      {section.afterComparison && <p className="mt-6 text-[1.08rem] leading-8 text-[#48596c] sm:text-lg sm:leading-9">{section.afterComparison}</p>}
+      {section.sources && <ul className="mt-5 space-y-3">{section.sources.map(([label, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="font-bold text-[#194d79] underline underline-offset-4">{label} <span aria-hidden="true">↗</span></a></li>)}</ul>}
       <PhotoGroup images={imageGroups.get(-1)} />
 
       {section.practical && (
@@ -650,7 +662,7 @@ export default function ArticlePage({ article, post, logoSrc }) {
               to="/articoli/"
               className="text-xs font-black uppercase tracking-[0.2em] text-[#194d79] transition hover:text-[#173c60]"
             >
-              {content.quickGuide ? "Approfondimenti di viaggio" : "Racconti di viaggio"}
+              {(content.quickGuide || content.sections.some((section) => section.comparison)) ? "Approfondimenti di viaggio" : "Racconti di viaggio"}
             </Link>
 
             <h1 className="journal-title mx-auto mt-6 max-w-4xl text-4xl font-black leading-[1.02] tracking-[-0.05em] text-[#173c60] sm:text-5xl md:text-7xl">
