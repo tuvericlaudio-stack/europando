@@ -4,7 +4,9 @@ Documento di passaggio di consegne. Serve a chi riprende il lavoro senza aver
 seguito quello fatto finora: una nuova chat, un altro collaboratore, o me stesso
 tra qualche mese.
 
-Aggiornato al 29 dicembre 2026: pubblicazione BUC-02, approfondimento dove mangiare a Bucarest, approvato dal proprietario.
+Aggiornato al 30 dicembre 2026: BUC-03 approvato per la pubblicazione, articolo sui collegamenti da e per Otopeni; tabella comparativa, fonti ufficiali e link dalla guida e dal racconto.
+
+Aggiornamento del 29 dicembre 2026: pubblicazione BUC-02, approfondimento dove mangiare a Bucarest, approvato dal proprietario.
 
 Aggiornamento del 28 dicembre 2026: guida Irlanda 2025 e dismissione della redazione web.
 
@@ -54,9 +56,10 @@ Sono pochi, ed è il dato che condiziona ogni ragionamento sulla monetizzazione:
 | "Bucarest ci ha sorpresi" | racconto lungo, 4 giorni | pubblicato, riscritto il 31 luglio 2026 |
 | Irlanda | guida destinazione, 8 giorni | pubblicata |
 | Dove mangiare a Bucarest: 6 locali che abbiamo provato (BUC-02) | approfondimento, 6 locali | pubblicato |
+| Aeroporto di Bucarest: come raggiungere il centro e viceversa (BUC-03) | approfondimento, trasferimenti aeroportuali | pubblicato |
 | Oslo e altre 2 destinazioni | — | in bozza (`draft`), non visibili |
 
-In totale: 4 pagine di contenuto reale pubblicate (più home, archivio articoli,
+In totale: 5 pagine di contenuto reale pubblicate (più home, archivio articoli,
 archivio destinazioni e 404).
 
 **Palma e Puglia sono state rimesse in `draft`** (29 luglio 2026): tre
@@ -71,7 +74,6 @@ contenuto reale prima di pubblicare:
 | slug | argomento |
 | --- | --- |
 | `bucarest-in-2-giorni` | versione weekend dell'itinerario |
-| `come-arrivare-muoversi-bucarest` | aeroporto, mezzi pubblici, taxi/app |
 | `bucarest-budget-basso` | viaggio economico |
 
 **"Bucarest ci ha sorpresi" riscritto da zero** (31 luglio 2026) con il
