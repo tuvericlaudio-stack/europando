@@ -338,7 +338,7 @@ export const articles = [
               },
             ],
 
-            links: [{ to: "/articoli/dove-mangiare-bucarest/", label: "Dove mangiare a Bucarest: i 6 locali che abbiamo provato" }],
+            links: [{ to: "/articoli/dove-mangiare-bucarest/", label: "Dove mangiare a Bucarest: i 6 locali che abbiamo provato" }, { to: "/articoli/come-arrivare-muoversi-bucarest/", label: "Come raggiungere il centro dall’aeroporto di Bucarest e viceversa" }],
 
             quote:
               "Non ci ha conquistati una singola attrazione, ma la sensazione di essere finiti a cantare per strada con degli sconosciuti.",
